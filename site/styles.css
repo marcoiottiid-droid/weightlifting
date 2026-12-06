@@ -1,0 +1,3666 @@
+:root{
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:#0e1726;background:#eef3f8;font-synthesis:none;text-rendering:optimizeLegibility;
+  --navy:#071523;--navy2:#0d2032;--navy3:#102a41;--blue:#1769ff;--blue2:#0e5be7;
+  --sky:#eaf2ff;--text:#0e1726;--muted:#6d7888;--line:#dbe3ec;--card:#fff;--bg:#eef3f8;
+  --green:#16a36a;--red:#e74d62;--amber:#f4a51c;--violet:#7a5cff;
+  --radius:18px;--shadow:0 10px 28px rgba(15,32,50,.08);
+}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-width:320px;min-height:100vh;background:linear-gradient(180deg,#f6f9fc 0,#eef3f8 100%);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}h1,h2,h3,h4,p{margin-top:0}h1{font-size:1.6rem;margin-bottom:.15rem}h2{font-size:1.6rem;margin-bottom:.4rem}h3{font-size:1.04rem;margin-bottom:.35rem}.hidden{display:none!important}.muted{color:var(--muted)}.accent{color:var(--blue);font-weight:800}.eyebrow{font-size:.72rem;line-height:1.1;letter-spacing:.13em;font-weight:800;color:#748096;margin-bottom:.5rem}.badge,.role-pill,.trend-chip,.chip,.prescription-chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.34rem .62rem;font-size:.72rem;font-weight:800;background:var(--sky);color:var(--blue)}
+
+/* Login */
+.login-shell{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,.85fr);background:#fff}.login-visual{position:relative;min-height:100vh;padding:42px 48px;overflow:hidden;background:linear-gradient(90deg,rgba(4,15,26,.92) 0%,rgba(4,15,26,.73) 45%,rgba(4,15,26,.38) 100%),url('../resources/athlete-snatch.webp') center 42%/cover no-repeat;color:#fff}.login-visual:after{content:"";position:absolute;inset:auto -14% -24% 12%;height:48%;background:radial-gradient(circle,rgba(23,105,255,.23),transparent 64%);filter:blur(10px)}.brand{display:flex;align-items:center;gap:.75rem;position:relative;z-index:2}.brand>span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#1c78ff,#8db7ff);color:#fff;border-radius:10px;font-weight:950;font-size:1.05rem;box-shadow:0 10px 24px rgba(23,105,255,.28)}.brand b{display:block;font-size:.88rem;letter-spacing:.06em}.brand small{display:block;color:rgba(255,255,255,.68);font-size:.6rem;letter-spacing:.14em;margin-top:3px}.hero-copy{position:absolute;left:48px;bottom:12%;z-index:2;max-width:470px}.hero-copy .eyebrow{color:#8fb6ff}.hero-copy h1{font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:.94;letter-spacing:-.045em;margin:0 0 1rem;font-weight:900}.hero-copy p:last-child{font-size:1.08rem;line-height:1.5;color:#d7e2ed;max-width:430px}.barbell{position:absolute;left:48px;bottom:7%;width:170px;height:3px;background:#7caeff;opacity:.9;z-index:2}.barbell:before,.barbell:after{content:"";position:absolute;top:-8px;width:13px;height:19px;border-radius:3px;background:#7caeff}.barbell:before{left:0}.barbell:after{right:0}.login-panel{display:grid;place-items:center;padding:48px;background:linear-gradient(180deg,#fff,#f7f9fc)}.login-card{width:min(100%,470px);padding:36px;border:1px solid #e1e7ee;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(7,21,35,.08)}.login-card h2{font-size:2rem;letter-spacing:-.03em}.login-card label,.modal label,.account-form label,.profile-fields label,.program-field,.exercise-field,.target-field{display:grid;gap:.42rem;font-size:.8rem;font-weight:800;color:#334155;margin-top:1rem}.login-help{margin-top:14px}.error,.error-toast{color:var(--red)}
+
+/* Inputs/buttons */
+input,select,textarea{width:100%;border:1px solid #d7e0ea;background:#fff;color:#102030;border-radius:11px;padding:.78rem .88rem;outline:none;transition:.18s;border-color .18s,box-shadow .18s}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#76a6ff;box-shadow:0 0 0 3px rgba(23,105,255,.12)}.btn,.icon-btn,.nav-item,.mobile-nav-item,.link,.schedule-view-toggle button,.coach-view-tabs button,.coach-period-switch button{border:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:11px;padding:.72rem 1rem;font-weight:800;transition:transform .15s,box-shadow .15s,background .15s}.btn:hover{transform:translateY(-1px)}.btn.primary{color:#fff;background:linear-gradient(180deg,#2b7aff,#1769ff);box-shadow:0 8px 18px rgba(23,105,255,.22)}.btn.ghost{background:#f4f7fa;color:#273447;border:1px solid #dce5ee}.btn.danger{background:#fff0f2;color:#c43349;border:1px solid #ffd5dc}.btn.wide{width:100%}.btn.mini{padding:.48rem .68rem;font-size:.75rem}.link{padding:0;background:transparent;color:var(--blue);font-weight:800}.icon-btn{width:38px;height:38px;border-radius:10px;background:#f4f7fa;color:#1e293b;border:1px solid #dbe3ec;font-weight:900}.toggle{accent-color:var(--blue)}
+
+/* Main shell */
+.shell{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);background:var(--bg)}.sidebar{position:sticky;top:0;height:100vh;padding:20px 16px;background:linear-gradient(180deg,#081726 0%,#0b1c2c 68%,#07131f 100%);color:#dce7f2;display:flex;flex-direction:column;gap:18px;z-index:30;box-shadow:12px 0 28px rgba(6,18,29,.05)}.sidebar .brand{padding:4px 4px 14px;border-bottom:1px solid rgba(255,255,255,.08)}.sidebar .brand>span{width:34px;height:34px;border-radius:9px}.sidebar nav{display:grid;gap:6px}.nav-item{width:100%;display:flex;align-items:center;gap:.75rem;padding:.7rem .75rem;border-radius:10px;background:transparent;color:#cbd6e2;text-align:left;font-weight:700;font-size:.88rem}.nav-item span{width:22px;text-align:center;color:#9fb3c7}.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}.nav-item.active{background:linear-gradient(90deg,#1559ad,#1b69cb);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 16px rgba(0,0,0,.14)}.nav-item.active span{color:#fff}.profile{margin-top:auto;padding:13px 10px 6px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:9px}.profile b{display:block;color:#fff;font-size:.82rem}.profile small{display:block;color:#8fa2b5;font-size:.7rem;margin-top:2px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#17324a;color:#fff;font-weight:900}.sidebar-logout{font-size:0!important;width:32px;height:32px;padding:0!important}.sidebar-logout:after{content:"↪";font-size:1rem}.sidebar-version{padding:0 10px 4px;text-align:left;color:rgba(118,174,255,.72);font-size:.64rem;font-weight:800;letter-spacing:.12em;line-height:1;text-transform:uppercase;user-select:none}.main{min-width:0}.topbar{position:sticky;top:0;z-index:20;height:78px;padding:14px 24px;background:rgba(247,250,253,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(215,224,234,.9);display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar .eyebrow{margin-bottom:3px}.topbar h1{margin:0}.top-actions{display:flex;align-items:center;gap:9px}.sync-state,.date-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.44rem .67rem;border-radius:999px;background:#fff;border:1px solid #dfe7ef;font-size:.73rem;font-weight:800;color:#536172}.sync-state:before{content:"";width:7px;height:7px;border-radius:50%;background:#2db67f;box-shadow:0 0 0 3px rgba(45,182,127,.12)}.sync-state.offline:before{background:#ef6678}.sync-state.syncing:before{background:#f2a51a;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}#content{padding:24px;max-width:1680px;margin:0 auto}
+
+/* General cards/layout */
+.hero{position:relative;overflow:hidden;min-height:174px;padding:28px;border-radius:22px;background:linear-gradient(135deg,#0b2339,#0c3555 66%,#14538a);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 16px 34px rgba(7,30,49,.15)}.hero h2{font-size:2rem;margin-bottom:.35rem}.hero p{color:#c5d5e4;margin-bottom:0}.hero .badge{background:rgba(255,255,255,.12);color:#b9d4ff;border:1px solid rgba(255,255,255,.14)}.hero.athlete-hero{min-height:245px;background-image:linear-gradient(90deg,rgba(5,18,31,.97) 0%,rgba(6,24,40,.87) 45%,rgba(6,24,40,.18) 100%),var(--athlete-hero-image);background-size:cover;background-position:center 43%;align-items:flex-end}.athlete-hero-copy{position:relative;z-index:2;max-width:630px}.athlete-hero h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.045em;line-height:.95;margin:.25rem 0 .65rem}.today-label{font-size:.73rem!important;font-weight:800;letter-spacing:.11em;color:#86b6ff!important}.today-workout-link{color:#d7e8ff;margin-top:.3rem;text-align:left}.today-workout-text{margin-top:.85rem;padding:12px 14px;border-radius:12px;background:rgba(7,22,36,.64);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);max-width:560px}.hero-action{position:relative;z-index:2;align-self:flex-end}.hero-completed{display:inline-flex;padding:.65rem .9rem;border-radius:999px;background:rgba(15,168,104,.16);border:1px solid rgba(107,232,175,.3);font-size:.77rem;font-weight:900;color:#aaf2ce}.kpis,.athlete-stat-kpis,.coach-overview-kpis,.pr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.card{min-width:0;background:rgba(255,255,255,.96);border:1px solid #dfe7ef;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.card.good{border-left:3px solid var(--green)}.card small{color:var(--muted)}.kpis .card,.athlete-stat-kpis .card,.coach-overview-kpis .card,.pr-kpis .card{display:grid;gap:5px;min-height:118px}.kpis .card strong,.athlete-stat-kpis .card strong,.coach-overview-kpis .card strong,.pr-kpis .card strong{font-size:1.65rem;line-height:1.1}.grid2,.admin-grid,.training-grid,.profile-layout,.coach-visual-grid,.coach-mesocycle-visual-grid,.coach-day-visual-grid,.coach-exercise-compare-grid,.exercise-analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.athlete-bottom-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin-top:16px}.card-head,.section-head,.block-head,.prescription-head,.athlete-program-head,.coach-exercise-compare-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}.section-head{margin-bottom:18px}.section-head h2{margin-bottom:.2rem}.section-actions,.actions,.program-actions,.session-actions,.mesocycle-actions,.account-actions,.schedule-day-actions,.schedule-completed-actions,.session-detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 0;border:0;border-bottom:1px solid #edf1f5;background:transparent;text-align:left;color:inherit}.row:last-child{border-bottom:0}.row b{display:block}.row small{display:block;margin-top:3px}.recent-session-row:hover{background:#f7faff}.recent-session-open{color:var(--blue);font-weight:900}.empty,.history-empty,.empty-inline,.empty-trend{padding:22px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed #d6e0e9;border-radius:14px}
+
+/* Dashboard statistics */
+.athlete-stats{margin-top:16px}.athlete-kinetica-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}.athlete-glass,.coach-glass{background:linear-gradient(180deg,#fff,rgba(248,251,254,.98))}.athlete-trend-scroll,.coach-trend-scroll{min-height:180px;display:flex;align-items:flex-end;gap:9px;overflow-x:auto;padding:14px 4px 2px}.athlete-trend-day,.coach-trend-day{min-width:42px;display:grid;justify-items:center;gap:6px}.athlete-trend-day small,.coach-trend-day small{font-size:.64rem}.athlete-pillow-column,.coach-pillow{height:120px;width:18px;border-radius:999px;background:#e8eff7;overflow:hidden;display:flex;align-items:flex-end}.athlete-pillow-column i,.coach-pillow i{display:block;width:100%;border-radius:999px;background:linear-gradient(180deg,#58a0ff,#1769ff)}.athlete-pillow-column.violet i,.coach-pillow.violet i{background:linear-gradient(180deg,#9d86ff,#6e54e9)}.athlete-feeling-wrap{display:flex;align-items:center;gap:16px;padding-top:10px}.athlete-feeling-ring,.coach-ring{--athlete-ring:0deg;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1769ff var(--athlete-ring),#e6edf5 0);position:relative}.athlete-feeling-ring:after,.coach-ring:after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}.athlete-feeling-ring>div,.coach-ring>div{position:relative;z-index:2;display:grid;place-items:center;line-height:1}.athlete-feeling-ring strong{font-size:1.45rem}.athlete-feeling-ring b{font-size:1.15rem;margin-top:3px}.athlete-feeling-copy{display:grid;gap:5px}.athlete-feeling-copy b{font-size:1.05rem}.athlete-feeling-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.athlete-feeling-pills span{padding:8px 6px;text-align:center;background:#f5f8fb;border:1px solid #e3eaf1;border-radius:10px;font-size:.78rem}.progress-track{height:9px;background:#e9eff5;border-radius:999px;overflow:hidden}.progress-track>i,.coach-status-bar>i{display:block;height:100%;background:linear-gradient(90deg,#1769ff,#5a9cff);border-radius:999px}
+
+/* Schedule / calendars */
+.schedule-view-toggle,.coach-view-tabs,.coach-period-switch{display:inline-flex;padding:3px;border-radius:10px;background:#f1f5f9;border:1px solid #dfe7ef}.schedule-view-toggle button,.coach-view-tabs button,.coach-period-switch button{padding:.5rem .7rem;border-radius:8px;background:transparent;color:#617085;font-weight:800;font-size:.72rem}.schedule-view-toggle button.active,.coach-view-tabs button.active,.coach-period-switch button.active{background:#fff;color:var(--blue);box-shadow:0 3px 8px rgba(18,42,66,.09)}.schedule-list,.mesocycle-list,.coach-day-list,.account-list,.pr-delta-list,.coach-exercise-compare-list{display:grid;gap:9px}.schedule-day,.mesocycle-card,.program-day,.history-card,.exercise-search-result,.extra-exercise-card,.session-detail-exercise,.coach-day-row,.coach-exercise-compare,.account-row{border:1px solid #e0e7ef;border-radius:14px;background:#fff;overflow:hidden}.schedule-day-head,.program-day-head,.mesocycle-card-head,.history-card,.account-row,.coach-day-row{padding:13px 14px}.schedule-day-head,.program-day-head,.mesocycle-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.schedule-date,.coach-day-date,.mesocycle-period{display:grid;gap:3px}.schedule-date small,.coach-day-date small{color:var(--muted)}.schedule-day-body,.program-day-body,.mesocycle-open{padding:0 14px 14px;border-top:1px solid #edf1f5}.schedule-exercises,.prescription-groups,.session-detail-exercises{display:grid;gap:8px;margin-top:12px}.schedule-exercise,.prescription-group{padding:10px 12px;border-radius:11px;background:#f7f9fc;border:1px solid #e6ecf2}.schedule-exercise b{display:block}.schedule-exercise small{display:block;margin-top:4px}.calendar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.calendar-arrows{display:flex;gap:6px}.calendar-strip,.program-calendar-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.calendar-day,.program-calendar-day{min-height:82px;border:1px solid #dce5ee;border-radius:12px;background:#fff;padding:9px;display:grid;align-content:space-between;text-align:left}.calendar-day.active,.program-calendar-day.active{border-color:#4e8cff;box-shadow:0 0 0 2px rgba(23,105,255,.11);background:#f5f9ff}.calendar-day.done,.program-calendar-day.done{background:#f1fbf6;border-color:#bee9d4}.calendar-day.missed{background:#fff6f7;border-color:#ffd3d9}.calendar-day b{font-size:.83rem}.calendar-day small{font-size:.65rem}.calendar-detail{margin-top:11px;padding:14px;border-radius:14px;background:#f7f9fc;border:1px solid #e2e9f0}.calendar-status-legend,.mesocycle-state-legend,.coach-status-legend,.coach-mesocycle-status-legend,.trend-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.7rem}
+
+/* Training / exercise */
+.block,.exercise,.program-set,.session-detail-exercise{border:1px solid #e0e7ef;border-radius:15px;background:#fff}.block{padding:14px}.exercise{margin-top:10px}.exercise>.block-head{padding:12px 14px;margin:0;border-bottom:1px solid #edf1f5}.set-head,.set-row,.detail-set-head,.detail-set-row{display:grid;grid-template-columns:48px 1fr 1fr 1fr 1.2fr;gap:8px;align-items:center;padding:9px 12px}.set-head,.detail-set-head{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:#7b8796;background:#f7f9fc;font-weight:800}.set-row,.detail-set-row{border-top:1px solid #edf1f5}.set-feedback-cell{display:flex;gap:5px;flex-wrap:wrap}.set-feeling-btn{border:1px solid #dde6ef;background:#fff;border-radius:9px;padding:.38rem .48rem}.set-feeling-btn.active{border-color:#6ea2ff;background:#eef5ff}.bottom-session-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;position:sticky;bottom:12px}.exercise-search-card{position:relative}.exercise-search-results{display:grid;gap:8px}.exercise-search-result{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.exercise-search-result:hover{border-color:#8ab3ff}.prescription-title-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.prescription-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.program-editor-calendar{margin-bottom:14px}
+
+/* History/PR/feeling */
+.history-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:13px}.history-actions{display:flex;gap:8px}.history-card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;margin-bottom:8px}.history-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.72rem}.history-feeling,.feeling-badge{font-size:.78rem;font-weight:800}.pr-analytics,.feeling-summary,.coach-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pr-trend-card,.pr-history-card,.feeling-summary-card,.average-feeling,.pr-delta-card{margin-top:16px}.pr-trend-chart{position:relative;height:240px;border-left:1px solid #dde5ed;border-bottom:1px solid #dde5ed;margin:28px 20px 10px 38px}.pr-grid-line{position:absolute;left:0;right:0;border-top:1px dashed #e3e9ef}.pr-trend-line{position:absolute;height:2px;background:var(--blue);transform-origin:left center}.pr-trend-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--blue);transform:translate(-50%,-50%)}.pr-current-badge{display:inline-flex;padding:.3rem .5rem;border-radius:8px;background:#eef5ff;color:#1769ff;font-size:.68rem;font-weight:800}.feeling-distribution{display:grid;gap:9px}.feeling-row{display:grid;grid-template-columns:80px 1fr 40px;align-items:center;gap:10px}
+
+/* Coach/admin/profile */
+.coach-shell{display:grid;gap:16px}.coach-shell-head,.coach-context-strip{display:flex;justify-content:space-between;gap:12px;align-items:center}.coach-program-hero{padding:20px;border-radius:18px;background:linear-gradient(135deg,#091c2e,#0f3150);color:#fff}.coach-program-hero .muted{color:#aac0d3}.coach-state,.schedule-status,.session-status,.day-state,.mesocycle-completion{display:inline-flex;align-items:center;border-radius:999px;padding:.3rem .55rem;font-size:.68rem;font-weight:800;background:#eef3f7;color:#526174}.coach-state.good,.schedule-status.done,.session-status.done{background:#e7f8ef;color:#188355}.coach-state.pending,.schedule-status.pending{background:#fff4db;color:#9a6800}.coach-day-ring-card,.coach-feeling-card,.coach-trend-card,.exercise-analysis-card{padding:18px}.coach-day-ring,.coach-ring{width:110px;height:110px}.coach-series-detail{padding:12px 0}.coach-series-toggle,.program-day-toggle,.schedule-day-toggle{background:transparent;border:0;color:#506176;font-weight:900}.coach-series-disclosure{border-top:1px solid #edf1f5}.coach-series-body{padding:12px 0}.admin-grid{align-items:start}.account-form{display:grid;gap:10px}.profile-fields,.measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.profile-section-title,.field-title{margin-top:16px;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#66758a}.checkbox-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.check-card{display:flex!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:8px!important;padding:10px!important;border:1px solid #dfe7ef;border-radius:10px;margin:0!important}.check-card input{width:auto}.password-rule{font-size:.72rem;color:#758195}.account-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:12px}.admin-profile-summary{font-size:.68rem;color:#708096;margin-top:4px}.profile-summary{padding:20px;border-radius:18px;background:linear-gradient(135deg,#0a2035,#0e3657);color:#fff}.profile-summary .muted{color:#b0c5d6}.profile-layout{align-items:start}
+
+/* Tables/modal */
+.table-wrap{overflow:auto;border:1px solid #e0e7ef;border-radius:13px}.table-wrap table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}.table-wrap th,.table-wrap td{padding:10px 12px;border-bottom:1px solid #edf1f5;text-align:left;font-size:.8rem}.table-wrap th{background:#f7f9fc;color:#5f6f83;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}.modal{border:0;border-radius:20px;padding:0;width:min(92vw,560px);max-height:88vh;box-shadow:0 30px 90px rgba(0,0,0,.25);overflow:auto}.modal.wide{width:min(94vw,900px)}.modal::backdrop{background:rgba(5,14,22,.62);backdrop-filter:blur(3px)}.modal form,.modal>div{padding:24px}.modal menu{display:flex;justify-content:flex-end;gap:8px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid #edf1f5}.toast{position:fixed;right:20px;top:20px;z-index:1000;transform:translateY(-12px);opacity:0;pointer-events:none;padding:11px 14px;border-radius:11px;background:#0a1b2c;color:#fff;box-shadow:0 14px 32px rgba(0,0,0,.2);transition:.2s}.toast.show{transform:none;opacity:1}.toast.error-toast{background:#9e2d3f}.mobile-nav{display:none}.mobile-only{display:none}
+
+/* Responsive */
+@media(max-width:1180px){.shell{grid-template-columns:208px minmax(0,1fr)}.kpis,.athlete-stat-kpis,.coach-overview-kpis,.pr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.athlete-kinetica-grid{grid-template-columns:1fr 1fr}.athlete-kinetica-grid>*:last-child{grid-column:1/-1}.account-row{grid-template-columns:minmax(0,1fr) auto}.account-row>.muted,.account-row>.account-actions{grid-column:1/-1}.account-actions{justify-content:flex-start}}
+@media(max-width:900px){.login-shell{grid-template-columns:1fr}.login-visual{min-height:46vh;padding:28px}.hero-copy{left:28px;bottom:11%}.hero-copy h1{font-size:3.1rem}.barbell{left:28px}.login-panel{padding:28px;min-height:54vh}.shell{display:block}.sidebar{position:fixed;left:0;top:0;width:260px;transform:translateX(-110%);transition:.22s}.sidebar.open{transform:translateX(0)}.mobile-only{display:inline-grid;place-items:center}.topbar{height:72px;padding:12px 16px}.top-actions .date-chip{display:none}#content{padding:16px 16px 92px}.mobile-nav{position:fixed;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;left:10px;right:10px;bottom:10px;z-index:35;background:rgba(8,23,38,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px;box-shadow:0 14px 38px rgba(8,23,38,.25)}.mobile-nav-item{min-width:0;display:grid;gap:3px;place-items:center;padding:7px 4px;border-radius:11px;background:transparent;color:#90a4b8}.mobile-nav-item span{font-size:1rem}.mobile-nav-item small{font-size:.58rem;white-space:nowrap}.mobile-nav-item.active{background:#185cae;color:#fff}.grid2,.admin-grid,.training-grid,.profile-layout,.coach-visual-grid,.coach-mesocycle-visual-grid,.coach-day-visual-grid,.coach-exercise-compare-grid,.exercise-analysis-grid,.athlete-bottom-grid,.pr-analytics,.feeling-summary,.coach-detail-grid{grid-template-columns:1fr}.athlete-kinetica-grid{grid-template-columns:1fr}.athlete-kinetica-grid>*:last-child{grid-column:auto}.hero.athlete-hero{min-height:320px;background-position:62% center}.hero-action{position:absolute;right:18px;bottom:18px}.calendar-strip,.program-calendar-strip{grid-template-columns:repeat(7,72px);overflow-x:auto;padding-bottom:6px}.profile-fields,.measurement-grid,.checkbox-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.login-visual{min-height:40vh;padding:22px}.login-visual .brand small{display:none}.hero-copy{left:22px;right:22px;bottom:12%}.hero-copy .eyebrow{font-size:.65rem}.hero-copy h1{font-size:2.6rem}.hero-copy p:last-child{font-size:.92rem}.barbell{display:none}.login-panel{padding:18px}.login-card{padding:24px 20px;border-radius:18px}.topbar h1{font-size:1.2rem}.topbar .eyebrow{display:none}.sync-state{padding:.4rem .5rem;font-size:.65rem}.kpis,.athlete-stat-kpis,.coach-overview-kpis,.pr-kpis{grid-template-columns:1fr 1fr;gap:9px}.kpis .card,.athlete-stat-kpis .card,.coach-overview-kpis .card,.pr-kpis .card{min-height:100px;padding:14px}.kpis .card strong,.athlete-stat-kpis .card strong,.coach-overview-kpis .card strong,.pr-kpis .card strong{font-size:1.35rem}.hero{padding:20px;min-height:170px}.hero.athlete-hero{min-height:360px;background-position:65% center;align-items:flex-start;padding-top:22px}.athlete-hero:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,18,31,.92))}.athlete-hero-copy{align-self:flex-end;padding-bottom:58px}.athlete-hero h2{font-size:2.35rem}.hero-action{left:20px;right:20px;bottom:20px}.hero-action .btn{width:100%}.card{padding:14px;border-radius:15px}.card-head,.section-head,.block-head,.prescription-head,.athlete-program-head,.coach-exercise-compare-head{align-items:flex-start}.card-head{flex-direction:column}.schedule-view-toggle{align-self:stretch}.schedule-view-toggle button{flex:1}.row{grid-template-columns:minmax(0,1fr) auto}.row>*:nth-child(3){grid-column:1/-1}.history-card{grid-template-columns:1fr auto}.history-meta{grid-column:1/-1}.athlete-feeling-wrap{align-items:flex-start}.athlete-feeling-ring{width:88px;height:88px}.athlete-feeling-pills{grid-template-columns:repeat(2,1fr)}.set-head,.set-row,.detail-set-head,.detail-set-row{grid-template-columns:38px 1fr 1fr}.set-head>*:nth-child(n+4),.detail-set-head>*:nth-child(n+4){display:none}.set-row>*:nth-child(4),.set-row>*:nth-child(5),.detail-set-row>*:nth-child(4),.detail-set-row>*:nth-child(5){grid-column:2/-1}.history-toolbar{align-items:stretch;flex-direction:column}.account-row{grid-template-columns:1fr auto}.account-row>.muted,.account-row>.account-actions{grid-column:1/-1}.modal form,.modal>div{padding:18px}.modal menu{flex-wrap:wrap}.modal menu .btn{flex:1}.top-actions #install{display:none!important}}
+
+/* ========================================================================
+   WEIGHTLIFTING REDESIGN V4 — total dark + iOS + PR repair
+   ======================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#060b12;--bg2:#08101a;--surface:#0c1520;--surface2:#101c29;--surface3:#132233;
+  --card:rgba(13,23,34,.94);--text:#f2f6fb;--muted:#8d9caf;
+  --line:rgba(255,255,255,.085);--line-strong:rgba(255,255,255,.14);
+  --blue:#3a7cff;--blue2:#1769ff;--sky:rgba(58,124,255,.14);
+  --green:#35c98a;--red:#ff6479;--amber:#ffb648;--violet:#9b82ff;
+  --shadow:0 18px 45px rgba(0,0,0,.24);
+}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+body{min-height:100dvh;background:radial-gradient(circle at 82% -10%,rgba(35,105,255,.12),transparent 34rem),linear-gradient(180deg,#08111b 0,#060b12 100%);color:var(--text);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{-webkit-appearance:none;appearance:none}button,a,[role="button"]{touch-action:manipulation}.muted{color:var(--muted)!important}.eyebrow{color:#7f91aa}
+.badge,.role-pill,.trend-chip,.chip,.prescription-chip{background:rgba(58,124,255,.13);color:#8fb3ff;border:1px solid rgba(90,145,255,.18)}
+
+.login-shell{background:#060b12;min-height:100dvh}.login-panel{background:linear-gradient(180deg,#09111b,#060b12)}
+.login-card{color:var(--text);background:linear-gradient(180deg,rgba(15,27,40,.98),rgba(10,18,28,.98));border-color:var(--line-strong);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.login-card label,.modal label,.account-form label,.profile-fields label,.program-field,.exercise-field,.target-field{color:#c7d2df}.login-help{color:#77a4ff}
+input,select,textarea{border:1px solid var(--line-strong);background:#0a131e;color:var(--text);caret-color:#79a6ff;min-height:44px}
+input::placeholder,textarea::placeholder{color:#647488}input:focus,select:focus,textarea:focus{border-color:#4d85ff;box-shadow:0 0 0 3px rgba(58,124,255,.16)}
+select{background-image:linear-gradient(45deg,transparent 50%,#8fa0b4 50%),linear-gradient(135deg,#8fa0b4 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.btn,.icon-btn{min-height:42px}.btn.primary{background:linear-gradient(180deg,#4284ff,#1769ff);box-shadow:0 10px 24px rgba(23,105,255,.26)}.btn.ghost,.icon-btn{background:#101b28;color:#dbe6f1;border-color:var(--line-strong)}.btn.ghost:hover,.icon-btn:hover{background:#152335}.btn.danger{background:rgba(255,100,121,.10);color:#ff8292;border-color:rgba(255,100,121,.23)}.link{color:#72a0ff}
+
+.shell{background:transparent;min-height:100dvh}.sidebar{background:radial-gradient(circle at 10% 0,rgba(58,124,255,.10),transparent 16rem),linear-gradient(180deg,#08131f 0%,#07111b 68%,#050a10 100%);border-right:1px solid rgba(255,255,255,.065);box-shadow:16px 0 38px rgba(0,0,0,.16)}
+.nav-item{color:#91a2b5}.nav-item:hover{background:rgba(255,255,255,.055)}.nav-item.active{background:linear-gradient(90deg,rgba(28,91,181,.95),rgba(29,107,211,.82));box-shadow:inset 0 0 0 1px rgba(126,174,255,.16),0 10px 22px rgba(0,0,0,.18)}
+.main{background:transparent}.topbar{height:78px;background:rgba(6,12,20,.80);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.10);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+.sync-state,.date-chip{background:#0e1925;border-color:var(--line);color:#9cabbc}#content{position:relative}
+
+.card,.athlete-glass,.coach-glass{color:var(--text);background:linear-gradient(180deg,rgba(15,26,39,.96),rgba(10,18,28,.96));border-color:var(--line);box-shadow:var(--shadow)}
+.card:hover{border-color:rgba(255,255,255,.11)}.row{border-bottom-color:var(--line)}.recent-session-row:hover{background:rgba(58,124,255,.055)}
+.empty,.history-empty,.empty-inline,.empty-trend{background:rgba(255,255,255,.022);border-color:rgba(255,255,255,.10)}
+.hero{background:radial-gradient(circle at 80% 15%,rgba(55,132,255,.22),transparent 20rem),linear-gradient(135deg,#0a1d30,#0b2b49 66%,#104873);border:1px solid rgba(116,168,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.hero.athlete-hero{background-image:linear-gradient(90deg,rgba(4,13,23,.98) 0%,rgba(5,18,31,.91) 46%,rgba(5,18,31,.32) 100%),var(--athlete-hero-image)}.today-workout-text{background:rgba(4,14,24,.70);border-color:rgba(255,255,255,.10)}
+
+.athlete-pillow-column,.coach-pillow,.progress-track{background:#152231}.athlete-feeling-ring,.coach-ring{background:conic-gradient(#4385ff var(--athlete-ring),#172434 0)}.athlete-feeling-ring:after,.coach-ring:after{background:#0c1621}.athlete-feeling-pills span{background:#0d1824;border-color:var(--line);color:#aebccb}
+
+.schedule-view-toggle,.coach-view-tabs,.coach-period-switch{background:#0a141f;border-color:var(--line)}.schedule-view-toggle button,.coach-view-tabs button,.coach-period-switch button{color:#8192a6}.schedule-view-toggle button.active,.coach-view-tabs button.active,.coach-period-switch button.active{background:#142235;color:#8eb3ff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.schedule-day,.mesocycle-card,.program-day,.history-card,.exercise-search-result,.extra-exercise-card,.session-detail-exercise,.coach-day-row,.coach-exercise-compare,.account-row,.block,.exercise,.program-set{background:#0c1621;border-color:var(--line)}
+.schedule-day-body,.program-day-body,.mesocycle-open,.exercise>.block-head,.set-row,.detail-set-row,.coach-series-disclosure{border-color:var(--line)}.schedule-exercise,.prescription-group,.calendar-detail{background:#101c29;border-color:var(--line)}
+.calendar-day,.program-calendar-day{background:#0b151f;border-color:var(--line);color:var(--text)}.calendar-day.active,.program-calendar-day.active{background:rgba(58,124,255,.11);border-color:#3a7cff;box-shadow:0 0 0 2px rgba(58,124,255,.12)}.calendar-day.done,.program-calendar-day.done{background:rgba(53,201,138,.085);border-color:rgba(53,201,138,.28)}.calendar-day.missed{background:rgba(255,100,121,.07);border-color:rgba(255,100,121,.24)}
+.set-head,.detail-set-head{color:#7f90a3;background:#0a141f}.set-feeling-btn{min-width:42px;min-height:42px;background:#0d1824;border-color:var(--line);color:#b8c5d2}.set-feeling-btn.active{background:rgba(58,124,255,.14);border-color:#4b83f3}
+
+/* Personal Record: the real chart is SVG. */
+.pr-analytics{grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);align-items:stretch}.pr-trend-card,.pr-delta-card{margin-top:16px}
+.pr-series-filter{min-width:230px;display:grid;gap:7px;color:#91a1b3;font-size:.72rem;font-weight:800}.pr-series-filter select{min-height:42px}
+.pr-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0 14px}.pr-kpis>div{min-width:0;display:grid;gap:4px;padding:12px 13px;border-radius:13px;background:#0a141f;border:1px solid var(--line)}.pr-kpis>div small{font-size:.67rem}.pr-kpis>div strong{font-size:1.1rem;letter-spacing:-.02em}.pr-kpis>div span{color:#7e8fa3;font-size:.68rem;white-space:normal}
+.pr-positive,.positive{color:#4dd99b!important}.pr-negative,.negative{color:#ff7184!important}
+.pr-trend-chart{height:auto;margin:12px 0 0;padding:14px 16px 10px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(rgba(255,255,255,.018),rgba(255,255,255,.018)),#08121c;overflow:hidden}
+.pr-trend-chart svg{display:block;width:100%;height:270px;overflow:visible}.pr-grid-line{position:static;stroke:rgba(165,185,207,.17);stroke-width:1;stroke-dasharray:5 7}.pr-trend-line{position:static;height:auto;background:none;transform:none;fill:none;stroke:#4a88ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 4px 7px rgba(42,112,255,.25))}.pr-trend-dot{position:static;width:auto;height:auto;transform:none;fill:#0a141f;stroke:#68a0ff;stroke-width:3;vector-effect:non-scaling-stroke}.pr-trend-dot.current{fill:#3a7cff;stroke:#dbe8ff;stroke-width:3.5}
+.pr-chart-scale{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:7px;color:#738499;font-size:.68rem}.pr-chart-scale span:last-child{text-align:right}.pr-chart-scale b{color:#9dadbf;font-size:.68rem}
+.pr-delta-list{gap:8px}.pr-delta-item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;min-height:50px;padding:11px 12px;border-radius:12px;background:#0a141f;border:1px solid var(--line)}.pr-delta-item span,.pr-delta-item small{color:#8293a6}.pr-delta-item b{font-size:.9rem}.pr-current-badge{margin-left:6px;background:rgba(58,124,255,.13);color:#77a4ff}
+
+.coach-context-strip,.coach-shell-head{flex-wrap:wrap}.coach-program-hero,.profile-summary{background:radial-gradient(circle at 85% 10%,rgba(58,124,255,.13),transparent 16rem),linear-gradient(135deg,#0a1b2c,#0d2f4d);border:1px solid rgba(105,158,255,.12)}
+.coach-state,.schedule-status,.session-status,.day-state,.mesocycle-completion{background:#152130;color:#9dabb9}.coach-state.good,.schedule-status.done,.session-status.done{background:rgba(53,201,138,.11);color:#5fe0a5}.coach-state.pending,.schedule-status.pending{background:rgba(255,182,72,.10);color:#ffc56c}
+.coach-series-toggle,.program-day-toggle,.schedule-day-toggle{color:#91a3b6;min-height:40px}.check-card{background:#0b151f;border-color:var(--line)!important;color:#c5d0dd}.profile-section-title,.field-title{color:#7f91a7}.password-rule,.admin-profile-summary{color:#788a9f}
+.inline-schedule-calendar,.coach-compare-panel,.mesocycle-state-wrap,.program-meta,.program-day-summary,.mesocycle-meta,.coach-program-period,.coach-program-updated,.coach-day-progress,.coach-day-volume,.coach-prescribed-executed,.coach-exercise-progress,.detail-feelings,.exercise-feeling-inline,.session-note,.locked-day-note,.workout-text-list{color:#9aabba}
+.coach-breadcrumb,.coach-day-nav,.coach-list-head,.mesocycle-state-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.coach-trend-grid,.coach-trend-bars{display:grid;gap:9px}.coach-ring-card,.athlete-feeling-card,.athlete-trend-card,.athlete-program-card,.recent-sessions-card,.feeling-average-card,.wide-card{min-width:0}.schedule-chevron,.coach-day-chevron{color:#7790aa}.program-set-index{color:#6f8298;font-weight:900}.set-feedback-label{color:#8495a8;font-size:.7rem}.session-action{display:flex;gap:8px;flex-wrap:wrap}.form-message{min-height:1.1em;color:#9aaabd;margin-top:10px}
+
+.table-wrap{border-color:var(--line);scrollbar-color:#26384c #08121b;-webkit-overflow-scrolling:touch}.table-wrap table{background:#0b151f;color:var(--text)}.table-wrap th,.table-wrap td{border-bottom-color:var(--line)}.table-wrap th{background:#0f1b28;color:#7f91a7}
+.modal{color:var(--text);background:#0c1621;border:1px solid var(--line-strong);max-height:min(88dvh,900px)}.modal::backdrop{background:rgba(0,5,10,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.modal menu{border-color:var(--line)}.toast{background:#132438;border:1px solid var(--line-strong)}.toast.error-toast{background:#4e1823}
+
+@supports(padding:max(0px)){.topbar{padding-top:max(12px,env(safe-area-inset-top));height:calc(72px + env(safe-area-inset-top))}.sidebar{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+@media(max-width:900px){
+  body{min-height:100dvh}#content{padding:16px 16px calc(108px + env(safe-area-inset-bottom))}.topbar{height:calc(66px + env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}.sidebar{width:min(82vw,300px);height:100dvh;padding-left:max(16px,env(safe-area-inset-left));box-shadow:20px 0 60px rgba(0,0,0,.45)}
+  .mobile-nav{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:62px;background:rgba(7,17,28,.94);border-color:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);box-shadow:0 16px 46px rgba(0,0,0,.42)}.mobile-nav-item{min-height:48px}.mobile-nav-item.active{background:linear-gradient(180deg,#246ccc,#174f9a)}
+  .pr-analytics{grid-template-columns:1fr}.pr-trend-chart svg{height:245px}.pr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .topbar{gap:9px}.topbar>div:nth-child(2){min-width:0;flex:1}.topbar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top-actions{gap:6px}.top-actions #install:not(.hidden){display:inline-grid!important;place-items:center;width:44px;min-width:44px;height:44px;padding:0;font-size:0}.top-actions #install:not(.hidden)::before{content:"↧";font-size:1.08rem}.top-actions #install.hidden{display:none!important}.sync-state{min-height:40px}
+  .btn,.icon-btn,.schedule-view-toggle button,.coach-view-tabs button,.coach-period-switch button{min-height:44px}#content{padding-left:12px;padding-right:12px}.section-head{gap:11px}.section-head:not(.coach-shell-head){flex-wrap:wrap}.section-head>.btn{min-width:fit-content}.card{padding:14px}
+  .pr-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pr-kpis>div:last-child{grid-column:1/-1}.pr-trend-chart{margin-top:10px;padding:10px 9px 8px;border-radius:13px}.pr-trend-chart svg{height:215px}.pr-chart-scale{font-size:.62rem;gap:5px}.pr-chart-scale b{font-size:.62rem}.pr-series-filter{width:100%;min-width:0}.pr-delta-item{grid-template-columns:1fr auto}.pr-delta-item small{grid-column:2;text-align:right}
+  .pr-history-card{overflow:visible}.pr-history-card table{min-width:0;display:block;background:transparent}.pr-history-card thead{display:none}.pr-history-card tbody{display:grid;gap:10px}.pr-history-card tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0b151f}.pr-history-card td{display:grid;gap:3px;padding:0!important;border:0!important;min-width:0}.pr-history-card td:first-child,.pr-history-card td:nth-child(7){grid-column:1/-1}.pr-history-card td::before{color:#6f8196;font-size:.61rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}.pr-history-card td:nth-child(1)::before{content:"Esercizio"}.pr-history-card td:nth-child(2)::before{content:"Kg"}.pr-history-card td:nth-child(3)::before{content:"Reps"}.pr-history-card td:nth-child(4)::before{content:"Data"}.pr-history-card td:nth-child(5)::before{content:"Δ precedente"}.pr-history-card td:nth-child(6)::before{content:"Contesto"}.pr-history-card td:nth-child(7)::before{content:"Azioni"}.pr-history-card td:nth-child(7) .btn{width:100%}
+  .modal{width:calc(100vw - 16px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));border-radius:18px}.modal form,.modal>div{padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.modal menu{position:sticky;bottom:0;background:#0c1621;padding-bottom:max(4px,env(safe-area-inset-bottom))}.table-wrap{max-width:100%}
+}
+@media(max-width:430px){.mobile-nav{left:7px;right:7px;padding:5px}.mobile-nav-item{padding:6px 2px}.mobile-nav-item small{font-size:.56rem}.kpis,.athlete-stat-kpis,.coach-overview-kpis{grid-template-columns:1fr 1fr}.athlete-hero h2{font-size:2rem}.hero.athlete-hero{min-height:330px}.calendar-strip,.program-calendar-strip{grid-template-columns:repeat(7,66px)}.pr-trend-chart svg{height:195px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){.topbar{height:58px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}#content{padding-top:10px}.mobile-nav{left:auto;width:min(460px,calc(100vw - 20px));margin-left:auto}.hero.athlete-hero{min-height:260px}}
+/* V4 coverage for elements emitted by the current JS build */
+.schedule-card,.coach-day-feeling,.coach-hero-state,.coach-pillow-row,.calendar-week-meta{color:#9aabba}
+.schedule-card{background:#0c1621;border:1px solid var(--line);border-radius:14px}
+.coach-pillow-row{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.coach-day-feeling,.coach-hero-state{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calendar-week-meta{font-size:.7rem}
+.adherence,.score{font-variant-numeric:tabular-nums}
+.collapsed [data-collapsible-body]{display:none}
+
+
+/* ========================================================================
+   WEIGHTLIFTING REDESIGN V5 — deep iOS/responsive QA
+   ======================================================================== */
+html,body{max-width:100%;overflow-x:hidden}
+body.nav-open{overflow:hidden;touch-action:none}
+.sidebar-scrim{display:none;position:fixed;inset:0;z-index:29;border:0;background:rgba(0,4,9,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .18s ease}
+.sidebar-scrim.open{opacity:1}
+
+/* iOS keeps dark fields dark, including browser autofill. */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 1000px #0a131e inset;transition:background-color 9999s ease-out 0s}
+input[type="checkbox"]{-webkit-appearance:auto;appearance:auto;min-height:initial}
+input[type="date"]{color-scheme:dark}
+option{background:#0a131e;color:var(--text)}
+:focus-visible{outline:2px solid #6c9cff;outline-offset:2px}
+
+/* PR graph: no legacy absolute positioning, readable axes and no aspect-ratio letterboxing. */
+.pr-trend-chart{overflow:hidden}
+.pr-trend-chart svg{display:block;width:100%;height:auto;aspect-ratio:12/5;overflow:visible}
+.pr-axis-label{fill:#6f8196;font-size:12px;font-weight:700}
+.pr-latest-label{fill:#dce8ff;font-size:13px;font-weight:900;paint-order:stroke;stroke:#08121c;stroke-width:5px;stroke-linejoin:round}
+.pr-trend-dot:focus{outline:none;stroke:#fff;stroke-width:5}
+
+/* Sticky training actions must stay above the iPhone bottom navigation. */
+.bottom-session-actions{z-index:18}
+.toast{top:max(14px,calc(env(safe-area-inset-top) + 8px));right:max(12px,env(safe-area-inset-right));left:auto;max-width:min(420px,calc(100vw - 24px))}
+
+@media(max-width:900px){
+  .sidebar-scrim.open{display:block}
+  .sidebar{z-index:40}
+  .mobile-nav{z-index:38}
+  .bottom-session-actions{bottom:calc(84px + env(safe-area-inset-bottom));padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(7,17,28,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+  .bottom-session-actions .btn{flex:1}
+  .table-wrap{overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+}
+
+@media(max-width:620px){
+  input,select,textarea{font-size:16px} /* prevents Safari focus zoom */
+  .login-panel{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .topbar{min-height:calc(66px + env(safe-area-inset-top))}
+  .sync-state{white-space:nowrap}
+  .section-actions{width:100%;align-items:stretch}.section-actions>select{flex:1 1 100%}
+  .coach-period-switch,.coach-view-tabs,.schedule-view-toggle{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.coach-period-switch button,.coach-view-tabs button,.schedule-view-toggle button{flex:1;white-space:nowrap}
+  .set-row,.detail-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .set-row>*:nth-child(4),.detail-set-row>*:nth-child(4){grid-column:1;grid-row:2;justify-self:center}
+  .set-row>*:nth-child(5),.detail-set-row>*:nth-child(5){grid-column:2/-1;grid-row:2}
+  .set-feedback-cell{justify-content:flex-start}
+  .pr-trend-card .card-head{gap:10px}.pr-series-filter{margin-top:0}
+  .pr-trend-chart{padding:10px 7px 8px}.pr-trend-chart svg{aspect-ratio:2.15/1;min-height:168px}.pr-axis-label{font-size:11px}.pr-latest-label{font-size:12px}
+  .pr-chart-scale{padding:0 3px}
+  .modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .modal menu{z-index:2}
+  .toast{left:12px;right:12px;width:auto;max-width:none}
+}
+
+@media(max-width:430px){
+  .top-actions{margin-left:auto}.top-actions .sync-state{font-size:.6rem;padding:.36rem .44rem}
+  .pr-kpis>div{min-height:82px}.pr-kpis>div strong{font-size:1.02rem}
+  .pr-trend-chart svg{min-height:158px}
+  .athlete-feeling-wrap{gap:11px}.athlete-feeling-copy{min-width:0}.athlete-feeling-copy small{line-height:1.35}
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  #content{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .mobile-nav{bottom:max(6px,env(safe-area-inset-bottom));min-height:52px}
+  .mobile-nav-item{min-height:40px}
+  .bottom-session-actions{bottom:calc(68px + env(safe-area-inset-bottom))}
+  .sidebar{width:min(62vw,280px)}
+  .modal{max-height:calc(100dvh - 12px)}
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
+
+
+/* ========================================================================
+   WEIGHTLIFTING REDESIGN V6 — Coach / Mesocycle workspace
+   Fixes the coach programming area without changing data logic.
+   ======================================================================== */
+
+.coach-shell{
+  gap:18px;
+}
+.coach-shell-head{
+  padding:2px 0 4px;
+}
+.coach-shell-head>div:first-child{
+  min-width:min(100%,420px);
+}
+.coach-shell-head .section-actions{
+  margin-left:auto;
+}
+.coach-shell-head #athleteSelect{
+  min-width:220px;
+}
+.coach-view-tabs{
+  width:max-content;
+  max-width:100%;
+}
+.coach-breadcrumb{
+  min-height:34px;
+  padding:0 2px;
+  color:#75879a;
+  font-size:.76rem;
+}
+.coach-breadcrumb .link{
+  min-height:32px;
+  display:inline-flex;
+  align-items:center;
+}
+.coach-breadcrumb b{
+  color:#cdd8e5;
+}
+.coach-context-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.coach-context-strip>span{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#0a141f;
+}
+.coach-context-strip small{
+  color:#6f8195;
+  font-size:.64rem;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.coach-context-strip b{
+  color:#dbe5ef;
+  font-size:.86rem;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Mesocycle list */
+.coach-list-head{
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  padding:4px 2px 2px;
+}
+.coach-list-head>div{
+  min-width:0;
+}
+.coach-list-head .btn{
+  flex:0 0 auto;
+}
+.mesocycle-list{
+  gap:12px;
+}
+.mesocycle-card{
+  display:grid;
+  gap:16px;
+  padding:18px;
+  overflow:visible;
+}
+.mesocycle-card-head{
+  padding:0;
+  align-items:flex-start;
+}
+.mesocycle-card-head>div:first-child{
+  display:grid;
+  gap:6px;
+  min-width:0;
+}
+.mesocycle-card-head h3{
+  margin:0;
+  font-size:1.12rem;
+  line-height:1.2;
+}
+.mesocycle-period{
+  color:#7f90a4;
+  font-size:.72rem;
+}
+.mesocycle-completion{
+  --completion:0%;
+  position:relative;
+  flex:0 0 78px;
+  width:78px;
+  height:78px;
+  padding:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:conic-gradient(#4b86ff var(--completion),#162331 0);
+  color:#dfe9f5;
+  border:0;
+}
+.mesocycle-completion::after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border-radius:50%;
+  background:#0b151f;
+  border:1px solid rgba(255,255,255,.04);
+}
+.mesocycle-completion>span{
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  gap:1px;
+}
+.mesocycle-completion strong{
+  font-size:1rem;
+  line-height:1;
+}
+.mesocycle-completion small{
+  color:#708298;
+  font-size:.56rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.mesocycle-state-wrap{
+  display:grid;
+  gap:9px;
+}
+.mesocycle-state-strip{
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  flex-wrap:nowrap;
+  width:100%;
+  height:9px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#14202d;
+}
+.mesocycle-state-strip>i{
+  display:block;
+  height:100%;
+  min-width:0;
+}
+.mesocycle-state-strip .done{background:#38cf8d}
+.mesocycle-state-strip .partial{background:#ffb648}
+.mesocycle-state-strip .missed{background:#ff667b}
+.mesocycle-state-strip .remaining{background:#203143}
+.mesocycle-state-legend,
+.coach-status-legend{
+  display:flex;
+  gap:10px 16px;
+  flex-wrap:wrap;
+  color:#8495a8;
+  font-size:.68rem;
+}
+.mesocycle-state-legend span,
+.coach-status-legend span{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.mesocycle-state-legend span>i,
+.coach-status-legend span>i,
+.trend-legend span>i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:0 0 8px;
+}
+.mesocycle-state-legend .done,
+.coach-status-legend .done{background:#38cf8d}
+.mesocycle-state-legend .partial,
+.coach-status-legend .partial{background:#ffb648}
+.mesocycle-state-legend .missed{background:#ff667b}
+.mesocycle-state-legend .remaining,
+.coach-status-legend .pending{background:#52667b}
+.mesocycle-meta{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+.mesocycle-meta>span{
+  min-width:0;
+  display:grid;
+  gap:4px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#09131e;
+  color:#74869a;
+  font-size:.64rem;
+}
+.mesocycle-meta b{
+  color:#c8d4e0;
+  font-size:.75rem;
+  line-height:1.35;
+  word-break:break-word;
+}
+.mesocycle-actions{
+  justify-content:flex-end;
+  padding-top:2px;
+}
+.mesocycle-open-btn{
+  padding:.54rem .76rem!important;
+  border-top:0!important;
+}
+
+/* Program / mesocycle detail */
+.coach-program-hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:22px;
+  min-height:150px;
+}
+.coach-program-hero h2{
+  margin:.55rem 0 .35rem;
+  font-size:clamp(1.55rem,3vw,2.3rem);
+  letter-spacing:-.035em;
+}
+.coach-program-period,
+.coach-program-updated{
+  display:block;
+}
+.coach-overview-kpis.compact{
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+}
+.coach-overview-kpis.compact .card{
+  min-height:96px;
+}
+.coach-mesocycle-visual-grid,
+.coach-day-visual-grid{
+  align-items:stretch;
+}
+.coach-ring-card,
+.coach-day-ring-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.coach-ring>div span{
+  margin-top:5px;
+  color:#7f91a4;
+  font-size:.62rem;
+}
+.coach-pillow-row{
+  display:grid;
+  grid-template-columns:minmax(110px,.45fr) minmax(140px,1fr);
+  align-items:center;
+  gap:12px;
+  margin-top:12px;
+}
+.coach-pillow-row>div:first-child{
+  min-width:0;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+.coach-pillow-row span{
+  color:#7f91a5;
+  font-size:.72rem;
+}
+.coach-pillow-row b{
+  color:#d6e0ea;
+  font-size:.76rem;
+  white-space:nowrap;
+}
+.coach-pillow{
+  width:100%;
+  height:9px;
+  border-radius:999px;
+  background:#152231;
+  overflow:hidden;
+  display:block;
+}
+.coach-pillow i{
+  display:block;
+  height:100%;
+  min-width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,#3477f7,#6da5ff);
+}
+.coach-status-bar{
+  display:flex;
+  width:100%;
+  height:10px;
+  gap:0;
+  overflow:hidden;
+  border-radius:999px;
+  background:#14202d;
+  margin:12px 0;
+}
+.coach-status-bar>i{
+  display:block;
+  height:100%;
+  border-radius:0;
+}
+.coach-status-bar .done{background:#38cf8d}
+.coach-status-bar .partial{background:#ffb648}
+.coach-status-bar .pending{background:#52667b}
+
+.coach-day-list{
+  gap:8px;
+}
+.coach-day-row{
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(210px,1.25fr) auto minmax(150px,.72fr) minmax(175px,.86fr) minmax(95px,.5fr) 22px;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#0c1621;
+  color:var(--text);
+  text-align:left;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease;
+}
+.coach-day-row:hover{
+  border-color:rgba(92,143,255,.34);
+  background:#0f1b29;
+}
+.coach-day-date{
+  min-width:0;
+}
+.coach-day-date b{
+  color:#dce6f0;
+  font-size:.82rem;
+}
+.coach-day-date small{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.coach-day-progress{
+  min-width:0;
+  display:grid;
+  gap:5px;
+}
+.coach-day-progress>div{
+  height:7px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#152331;
+}
+.coach-day-progress i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#3477f7,#66a0ff);
+}
+.coach-day-progress small,
+.coach-day-volume small,
+.coach-day-feeling small{
+  display:block;
+  color:#6f8297;
+  font-size:.61rem;
+}
+.coach-day-volume,
+.coach-day-feeling{
+  display:grid;
+  gap:3px;
+  min-width:0;
+}
+.coach-day-volume b,
+.coach-day-feeling b{
+  color:#cbd7e3;
+  font-size:.73rem;
+  line-height:1.25;
+}
+.exercise-analysis-grid{
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:9px;
+}
+.exercise-analysis-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px 14px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#0a141f;
+}
+.exercise-analysis-card>div{
+  grid-row:1/3;
+  min-width:0;
+}
+.exercise-analysis-card b{
+  color:#dbe5ef;
+}
+.exercise-analysis-card small{
+  display:block;
+  margin-top:4px;
+  color:#76889b;
+}
+.exercise-analysis-card>span{
+  color:#7f91a4;
+  font-size:.68rem;
+  white-space:nowrap;
+}
+
+.coach-day-nav{
+  justify-content:flex-end;
+}
+.coach-day-nav>span{
+  min-width:72px;
+  display:grid;
+  place-items:center;
+  gap:2px;
+}
+.coach-day-nav small{
+  color:#6e8094;
+  font-size:.56rem;
+  letter-spacing:.08em;
+}
+.coach-day-nav b{
+  color:#dce6f0;
+  font-size:.78rem;
+}
+.coach-exercise-compare{
+  padding:14px;
+  overflow:visible;
+}
+.coach-exercise-progress{
+  height:8px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#152331;
+  margin:10px 0 12px;
+}
+.coach-exercise-progress i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#3477f7,#66a0ff);
+}
+.coach-prescribed-executed{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.coach-compare-panel{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#09131e;
+}
+.coach-compare-panel small{
+  color:#6f8297;
+  font-size:.59rem;
+  letter-spacing:.08em;
+}
+.coach-compare-panel b{
+  color:#d6e0ea;
+  font-size:.8rem;
+  line-height:1.35;
+}
+.coach-compare-panel span{
+  color:#7e90a4;
+  font-size:.66rem;
+}
+.coach-exercise-compare-grid.compact{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:9px;
+}
+.coach-exercise-compare-grid.compact>div{
+  display:grid;
+  gap:3px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#0a141f;
+}
+.coach-series-disclosure{
+  padding:0;
+  overflow:hidden;
+}
+.coach-series-disclosure summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  padding:16px 18px;
+}
+.coach-series-disclosure summary::-webkit-details-marker{display:none}
+.coach-series-body{
+  padding:0 18px 18px;
+  border-top:1px solid var(--line);
+}
+.coach-series-toggle::after{
+  content:"＋";
+  font-size:1rem;
+}
+.coach-series-disclosure[open] .coach-series-toggle::after{
+  content:"−";
+}
+
+/* Coach editor */
+.coach-editor-card{
+  padding:0;
+  overflow:visible;
+}
+.coach-editor-head{
+  margin:0;
+  padding:20px 20px 18px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(19,34,51,.56),rgba(9,18,28,.16));
+  border-radius:18px 18px 0 0;
+}
+.coach-editor-head>div{
+  max-width:900px;
+}
+.coach-editor-head p:last-child{
+  max-width:900px;
+  margin-bottom:0;
+  color:#8fa0b3;
+  line-height:1.5;
+}
+.coach-add-day{
+  flex:0 0 auto;
+}
+.coach-editor-workspace{
+  display:grid;
+  gap:18px;
+  padding:18px 20px 20px;
+}
+.program-meta{
+  display:grid;
+  grid-template-columns:minmax(260px,2fr) minmax(150px,.7fr) minmax(150px,.7fr);
+  gap:10px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#09131e;
+}
+.program-meta-field,
+.program-day-field{
+  display:grid;
+  gap:6px;
+  min-width:0;
+  margin:0;
+  color:#8395a9;
+  font-size:.67rem;
+  font-weight:900;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+}
+.program-meta-field input,
+.program-day-field input{
+  text-transform:none;
+  letter-spacing:normal;
+  font-weight:700;
+}
+.program-editor-calendar{
+  margin:0;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(180deg,#0c1723,#09131e);
+}
+.program-editor-calendar .calendar-head{
+  margin-bottom:13px;
+}
+.program-editor-calendar .calendar-head h3{
+  margin-bottom:4px;
+}
+.program-editor-calendar .calendar-head .muted{
+  max-width:760px;
+  line-height:1.45;
+}
+.program-calendar-strip{
+  gap:8px;
+}
+.program-calendar-day{
+  position:relative;
+  min-width:0;
+  min-height:94px;
+  padding:10px;
+  border-radius:12px;
+  align-content:space-between;
+  overflow:hidden;
+}
+.program-calendar-day small{
+  color:#718398;
+  font-size:.61rem;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.program-calendar-day strong{
+  font-size:1.15rem;
+  color:#dce6f0;
+}
+.program-calendar-day span{
+  color:#8193a6;
+  font-size:.66rem;
+}
+.program-calendar-day i{
+  justify-self:end;
+  display:grid;
+  place-items:center;
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  background:#142334;
+  color:#7fa8ff;
+  font-style:normal;
+  font-size:.74rem;
+  font-weight:900;
+}
+.program-calendar-day.has-day{
+  border-color:rgba(77,132,255,.34);
+  background:rgba(58,124,255,.075);
+}
+.program-calendar-day.selected{
+  border-color:#5b92ff;
+  box-shadow:0 0 0 2px rgba(58,124,255,.17);
+  background:rgba(58,124,255,.13);
+}
+.program-calendar-day.completed{
+  border-color:rgba(53,201,138,.34);
+  background:rgba(53,201,138,.075);
+}
+.program-calendar-day.completed i{
+  background:rgba(53,201,138,.14);
+  color:#5be0a4;
+}
+.program-calendar-day.locked{
+  border-color:rgba(255,182,72,.30);
+}
+.program-calendar-day.outside{
+  opacity:.34;
+}
+.program-calendar-day:disabled{
+  cursor:not-allowed;
+}
+#programDays{
+  display:grid;
+  gap:11px;
+}
+.program-day{
+  overflow:hidden;
+  border-radius:14px;
+}
+.program-day-summary{
+  padding:0;
+}
+.program-day-toggle{
+  width:100%;
+  min-height:78px;
+  padding:13px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  text-align:left;
+}
+.program-day-toggle>div{
+  min-width:0;
+}
+.program-day-toggle .schedule-date{
+  margin-bottom:4px;
+  color:#708399;
+  font-size:.68rem;
+  font-weight:800;
+}
+.program-day-toggle h4{
+  margin:0 0 4px;
+  color:#dce6f0;
+  font-size:.94rem;
+}
+.program-day-toggle small{
+  color:#73869b;
+  font-size:.67rem;
+}
+.program-day.expanded{
+  border-color:rgba(79,132,255,.28);
+  box-shadow:0 0 0 1px rgba(79,132,255,.06);
+}
+.program-day-body{
+  padding:14px;
+  border-top:1px solid var(--line);
+  background:#09131e;
+}
+.locked-day-note{
+  margin-bottom:12px;
+  padding:10px 12px;
+  border:1px solid rgba(255,182,72,.18);
+  border-radius:11px;
+  background:rgba(255,182,72,.065);
+  color:#c5ad83;
+  font-size:.72rem;
+  line-height:1.45;
+}
+.program-day-head{
+  display:grid;
+  grid-template-columns:minmax(150px,.75fr) minmax(260px,1.8fr) auto;
+  align-items:end;
+  gap:10px;
+  padding:0 0 13px;
+  border-bottom:1px solid var(--line);
+}
+.program-day-head .day-delete{
+  margin-bottom:0;
+}
+.program-set{
+  position:relative;
+  display:grid;
+  grid-template-columns:34px minmax(220px,2.2fr) minmax(78px,.65fr) minmax(92px,.75fr) minmax(130px,1fr) minmax(145px,1.1fr) 38px;
+  align-items:end;
+  gap:8px;
+  margin-top:10px;
+  padding:11px;
+  border-radius:12px;
+  background:#0c1723;
+}
+.program-set .program-field{
+  min-width:0;
+  margin:0;
+  gap:5px;
+}
+.program-set .program-field small{
+  color:#718398;
+  font-size:.61rem;
+  font-weight:900;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+.program-set-index{
+  align-self:center;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:#142334;
+  color:#8db0ff;
+  font-size:.72rem;
+}
+.program-set-remove{
+  align-self:end;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:44px;
+  min-height:44px;
+  border:1px solid rgba(255,100,121,.16);
+  border-radius:10px;
+  background:rgba(255,100,121,.055);
+  color:#ff8292;
+  font-size:1.25rem;
+  line-height:1;
+}
+.program-set-remove:hover{
+  background:rgba(255,100,121,.11);
+}
+.program-day-body>[data-add-program-set]{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  margin-top:10px;
+}
+.coach-editor-actions{
+  position:sticky;
+  bottom:12px;
+  z-index:15;
+  justify-content:flex-end;
+  margin:0 14px 14px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(8,17,27,.92);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  box-shadow:0 14px 34px rgba(0,0,0,.24);
+}
+
+/* Coach responsive */
+@media(max-width:1180px){
+  .mesocycle-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coach-day-row{
+    grid-template-columns:minmax(210px,1.2fr) auto minmax(150px,.8fr) minmax(170px,.9fr) 22px;
+  }
+  .coach-day-feeling{display:none}
+  .program-set{
+    grid-template-columns:34px minmax(220px,2fr) minmax(78px,.6fr) minmax(92px,.7fr) minmax(130px,1fr) 38px;
+  }
+  .program-set .target-field{
+    grid-column:2/6;
+  }
+}
+@media(max-width:900px){
+  .coach-shell-head{
+    align-items:flex-start;
+  }
+  .coach-shell-head .section-actions{
+    width:100%;
+    margin-left:0;
+  }
+  .coach-shell-head #athleteSelect{
+    width:100%;
+    min-width:0;
+  }
+  .coach-view-tabs{
+    width:100%;
+  }
+  .coach-view-tabs button{
+    flex:1;
+  }
+  .coach-context-strip{
+    grid-template-columns:1fr 1fr 1fr;
+  }
+  .coach-list-head{
+    align-items:stretch;
+  }
+  .coach-list-head .btn{
+    align-self:flex-start;
+  }
+  .coach-program-hero{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .coach-program-hero .program-actions{
+    width:100%;
+  }
+  .coach-program-hero .program-actions .btn{
+    width:100%;
+  }
+  .coach-day-row{
+    grid-template-columns:minmax(0,1fr) auto 22px;
+  }
+  .coach-day-progress,
+  .coach-day-volume{
+    grid-column:1/-1;
+  }
+  .coach-day-progress{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+  }
+  .coach-day-progress small{
+    white-space:nowrap;
+  }
+  .coach-day-volume{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .program-meta{
+    grid-template-columns:minmax(0,1fr) minmax(145px,.5fr) minmax(145px,.5fr);
+  }
+  .program-set{
+    grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 38px;
+    align-items:end;
+  }
+  .program-set .exercise-field{
+    grid-column:2/4;
+  }
+  .program-set .target-field{
+    grid-column:2/4;
+  }
+}
+@media(max-width:620px){
+  .coach-shell{gap:13px}
+  .coach-context-strip{
+    grid-template-columns:1fr;
+  }
+  .coach-list-head{
+    display:grid;
+    align-items:stretch;
+  }
+  .coach-list-head .btn{
+    width:100%;
+  }
+  .mesocycle-card{
+    gap:13px;
+    padding:14px;
+  }
+  .mesocycle-card-head{
+    align-items:center;
+  }
+  .mesocycle-completion{
+    width:66px;
+    height:66px;
+    flex-basis:66px;
+  }
+  .mesocycle-meta{
+    grid-template-columns:1fr 1fr;
+  }
+  .mesocycle-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .mesocycle-actions .mesocycle-open-btn{
+    grid-column:1/-1;
+  }
+  .mesocycle-actions .btn{
+    width:100%;
+  }
+  .coach-overview-kpis.compact{
+    grid-template-columns:1fr 1fr;
+  }
+  .coach-ring-card,
+  .coach-day-ring-card{
+    align-items:flex-start;
+  }
+  .coach-pillow-row{
+    grid-template-columns:1fr;
+    gap:7px;
+  }
+  .coach-day-nav{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+  }
+  .coach-day-nav .btn{
+    width:100%;
+    padding-inline:.5rem;
+  }
+  .coach-prescribed-executed{
+    grid-template-columns:1fr;
+  }
+  .coach-exercise-compare-grid.compact{
+    grid-template-columns:1fr 1fr;
+  }
+  .coach-series-disclosure summary{
+    padding:14px;
+  }
+  .coach-series-body{
+    padding:0 14px 14px;
+  }
+
+  .coach-editor-head{
+    padding:16px 14px 14px;
+    flex-direction:column;
+  }
+  .coach-add-day{
+    width:100%;
+  }
+  .coach-editor-workspace{
+    padding:14px;
+    gap:14px;
+  }
+  .program-meta{
+    grid-template-columns:1fr;
+    padding:12px;
+  }
+  .program-editor-calendar{
+    padding:12px;
+  }
+  .program-editor-calendar .calendar-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .program-editor-calendar .calendar-head>div:first-child{
+    min-width:0;
+  }
+  .program-calendar-strip{
+    grid-template-columns:repeat(7,70px);
+    overflow-x:auto;
+    padding-bottom:6px;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .program-calendar-day{
+    min-height:86px;
+  }
+  .program-day-toggle{
+    min-height:72px;
+    padding:12px 13px;
+  }
+  .program-day-body{
+    padding:12px;
+  }
+  .program-day-head{
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+  .program-day-head .day-delete{
+    width:100%;
+  }
+  .program-set{
+    grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 36px;
+    padding:10px 9px;
+    gap:8px;
+  }
+  .program-set-index{
+    width:28px;
+    height:28px;
+  }
+  .program-set .exercise-field{
+    grid-column:2/4;
+  }
+  .program-set .program-field:nth-of-type(2){
+    grid-column:2;
+  }
+  .program-set .program-field:nth-of-type(3){
+    grid-column:3;
+  }
+  .program-set .program-field:nth-of-type(4){
+    grid-column:2;
+  }
+  .program-set .target-field{
+    grid-column:3;
+  }
+  .program-set-remove{
+    grid-column:4;
+    grid-row:1;
+    align-self:start;
+    height:44px;
+  }
+  .coach-editor-actions{
+    bottom:calc(82px + env(safe-area-inset-bottom));
+    margin:0 8px 8px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .coach-editor-actions .btn{
+    width:100%;
+  }
+  .coach-editor-actions .btn.primary:last-child{
+    grid-column:1/-1;
+  }
+}
+@media(max-width:430px){
+  .mesocycle-meta{grid-template-columns:1fr}
+  .coach-overview-kpis.compact{grid-template-columns:1fr 1fr}
+  .exercise-analysis-grid{grid-template-columns:1fr}
+  .program-set{
+    grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 34px;
+  }
+  .coach-exercise-compare-grid.compact{
+    grid-template-columns:1fr;
+  }
+}
+
+
+
+/* Coach state colors and overview chart completion */
+.coach-state.attivo{background:rgba(58,124,255,.13);color:#8fb3ff}
+.coach-state.bozza{background:rgba(255,182,72,.10);color:#ffc56c}
+.coach-state.completato{background:rgba(53,201,138,.11);color:#5fe0a5}
+.day-state.complete{background:rgba(53,201,138,.11);color:#5fe0a5}
+.day-state.partial{background:rgba(255,182,72,.10);color:#ffc56c}
+.day-state.pending{background:#152130;color:#91a1b2}
+
+.coach-ring strong{font-size:1.2rem;color:#edf4fb}
+.coach-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.coach-trend-scroll{
+  min-height:190px;
+  gap:12px;
+  padding-top:10px;
+}
+.coach-trend-day{
+  min-width:46px;
+}
+.coach-trend-bars{
+  width:30px;
+  height:128px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
+}
+.coach-trend-bars i{
+  display:block;
+  width:11px;
+  min-height:0;
+  border-radius:999px 999px 3px 3px;
+  background:#46627f;
+}
+.coach-trend-bars i.prescribed{background:#40546b}
+.coach-trend-bars i.executed{background:linear-gradient(180deg,#6da5ff,#3477f7)}
+.coach-trend-bars.single i{
+  width:18px;
+  background:linear-gradient(180deg,#5fe0a5,#28b878);
+}
+.trend-legend span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.trend-legend .prescribed{background:#40546b}
+.trend-legend .executed{background:#4c8dff}
+.average-feeling{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:8px;
+}
+.average-feeling>strong{
+  display:grid;
+  place-items:center;
+  width:62px;
+  height:62px;
+  flex:0 0 62px;
+  border-radius:16px;
+  background:#0a141f;
+  border:1px solid var(--line);
+  font-size:2rem;
+}
+.average-feeling>div{
+  display:grid;
+  gap:3px;
+}
+.average-feeling b{
+  color:#e1e9f2;
+  font-size:1rem;
+}
+.average-feeling small{
+  color:#75879b;
+}
+.coach-feeling-card .feeling-distribution{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  margin-top:13px;
+}
+.coach-feeling-card .feeling-distribution span{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:8px 9px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#0a141f;
+  color:#9aabba;
+  font-size:.72rem;
+}
+.coach-feeling-card .feeling-distribution b{
+  color:#dce6f0;
+}
+
+@media(max-width:900px){
+  .coach-trend-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .coach-feeling-card .feeling-distribution{grid-template-columns:1fr 1fr}
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V7 — ADMIN / COACH / ATHLETE QA
+   ========================================================= */
+
+/* Global interaction polish */
+:where(button,input,select,textarea,a):focus-visible{
+  outline:2px solid #6ea2ff;
+  outline-offset:2px;
+}
+.done-toggle{
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0a141f;
+  cursor:pointer;
+}
+.done-toggle input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+.done-toggle span{
+  filter:grayscale(1);
+  opacity:.42;
+  transform:scale(.9);
+  transition:.16s ease;
+}
+.done-toggle input:checked + span{
+  filter:none;
+  opacity:1;
+  transform:scale(1.04);
+}
+.done-toggle:has(input:focus-visible){
+  outline:2px solid #6ea2ff;
+  outline-offset:2px;
+}
+
+/* Admin */
+.admin-shell{
+  display:grid;
+  gap:16px;
+}
+.admin-head{
+  margin-bottom:0;
+  padding:2px 2px 0;
+}
+.admin-health-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:34px;
+  padding:.45rem .72rem;
+  border:1px solid rgba(53,201,138,.20);
+  border-radius:999px;
+  background:rgba(53,201,138,.07);
+  color:#5fe0a5;
+  font-size:.69rem;
+  font-weight:900;
+  white-space:nowrap;
+}
+.admin-health-badge::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#48d596;
+  box-shadow:0 0 0 4px rgba(72,213,150,.09);
+}
+.admin-kpis{
+  margin:0;
+}
+.admin-kpis .card{
+  min-height:102px;
+  background:linear-gradient(180deg,#0d1925,#0a141f);
+}
+.admin-kpis .card.good{
+  border-left:1px solid var(--line);
+  border-color:rgba(53,201,138,.22);
+}
+.admin-kpis .card.good strong{
+  color:#5fe0a5;
+}
+.admin-grid-v7{
+  grid-template-columns:minmax(320px,.88fr) minmax(0,1.25fr);
+  gap:18px;
+  align-items:start;
+}
+.admin-create-card,
+.admin-users-card{
+  background:linear-gradient(180deg,#0d1824,#09131e);
+  border-color:var(--line);
+  box-shadow:0 18px 42px rgba(0,0,0,.16);
+}
+.admin-create-card{
+  position:sticky;
+  top:92px;
+}
+.admin-card-title{
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.admin-card-title h3,
+.admin-users-head h3{
+  margin-bottom:4px;
+  font-size:1.08rem;
+}
+.admin-card-title .muted{
+  margin:0;
+  line-height:1.45;
+}
+.admin-users-head{
+  align-items:center;
+}
+.admin-users-head .eyebrow{
+  margin-bottom:4px;
+}
+.account-form{
+  gap:12px;
+}
+.account-form label,
+.profile-fields label,
+.measurement-grid label{
+  display:grid;
+  gap:6px;
+  color:#8fa0b3;
+  font-size:.7rem;
+  font-weight:800;
+}
+.account-form input,
+.account-form select,
+.modal input,
+.modal select{
+  min-height:46px;
+}
+.profile-section-title,
+.field-title{
+  padding-top:2px;
+  color:#7f91a7;
+}
+.check-card{
+  min-height:46px;
+  background:#0a141f!important;
+  border-color:var(--line)!important;
+  color:#c6d2df;
+}
+.check-card:has(input:checked){
+  border-color:rgba(76,141,255,.42)!important;
+  background:rgba(58,124,255,.08)!important;
+}
+.check-card input{
+  min-width:18px;
+  min-height:18px;
+  accent-color:#4c8dff;
+  -webkit-appearance:auto;
+  appearance:auto;
+}
+.password-rule{
+  margin:2px 0 0;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#09131e;
+}
+.admin-users-card .account-list{
+  gap:8px;
+}
+.account-row{
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  min-height:74px;
+  padding:12px 13px;
+  border-color:var(--line);
+  background:#0a141f;
+}
+.account-row:hover{
+  border-color:#28425e;
+  background:#0c1723;
+}
+.account-identity{
+  min-width:0;
+  display:grid;
+  gap:3px;
+}
+.account-identity b{
+  overflow:hidden;
+  color:#e2ebf4;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.account-identity small{
+  overflow:hidden;
+  color:#71859a;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.account-role{
+  justify-self:start;
+  white-space:nowrap;
+}
+.account-context{
+  min-width:92px;
+  text-align:right;
+  font-size:.72rem;
+}
+.account-actions{
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+}
+.account-actions .btn{
+  min-height:40px;
+}
+
+/* Coach editor further normalization */
+.program-meta-title{
+  min-width:0;
+}
+.program-day-focus{
+  min-width:0;
+}
+.program-day{
+  scroll-margin-top:96px;
+}
+.program-set input,
+.program-set select{
+  min-height:44px;
+}
+.program-set input:disabled,
+.program-set select:disabled,
+.program-day input:disabled{
+  opacity:.62;
+  cursor:not-allowed;
+}
+.program-day.expanded .program-day-toggle{
+  background:linear-gradient(180deg,rgba(58,124,255,.055),transparent);
+}
+.program-day-toggle:hover{
+  background:rgba(255,255,255,.018);
+}
+.coach-editor-actions{
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+}
+
+/* Athlete editable sets */
+.set-row input[type="number"]{
+  min-width:0;
+}
+.set-row:has(.done-toggle input:checked){
+  background:rgba(53,201,138,.025);
+}
+
+@media(max-width:1180px){
+  .admin-grid-v7{
+    grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);
+  }
+  .account-row{
+    grid-template-columns:minmax(0,1fr) auto auto;
+  }
+  .account-context{
+    grid-column:1/2;
+    text-align:left;
+  }
+  .account-actions{
+    grid-column:2/4;
+    grid-row:2;
+  }
+}
+
+@media(max-width:900px){
+  .admin-grid-v7{
+    grid-template-columns:1fr;
+  }
+  .admin-create-card{
+    position:static;
+  }
+  .admin-users-card{
+    min-width:0;
+  }
+  .account-row{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .account-role{
+    grid-column:2;
+    grid-row:1;
+  }
+  .account-context{
+    grid-column:1;
+    grid-row:2;
+  }
+  .account-actions{
+    grid-column:2;
+    grid-row:2;
+  }
+}
+
+@media(max-width:620px){
+  .admin-head{
+    display:grid;
+    gap:10px;
+  }
+  .admin-health-badge{
+    justify-self:start;
+  }
+  .admin-kpis{
+    grid-template-columns:1fr 1fr;
+  }
+  .admin-kpis .card{
+    min-height:92px;
+  }
+  .admin-create-card,
+  .admin-users-card{
+    padding:14px;
+  }
+  .admin-users-head{
+    flex-direction:row;
+    align-items:center;
+  }
+  .admin-users-head .btn{
+    width:auto;
+    flex:0 0 auto;
+  }
+  .account-row{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:9px;
+    padding:12px;
+  }
+  .account-context{
+    grid-column:1/-1;
+    grid-row:auto;
+    padding-top:2px;
+  }
+  .account-actions{
+    grid-column:1/-1;
+    grid-row:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+  }
+  .account-actions .btn{
+    width:100%;
+    min-height:44px;
+  }
+  .profile-fields,
+  .measurement-grid,
+  .checkbox-grid{
+    grid-template-columns:1fr;
+  }
+
+  .program-day{
+    scroll-margin-top:78px;
+  }
+  .program-set{
+    border-color:#1b2b3c;
+  }
+  .program-set .program-field small{
+    font-size:.64rem;
+  }
+  .program-set input,
+  .program-set select{
+    min-height:46px;
+  }
+
+  .set-row{
+    padding:10px;
+  }
+  .done-toggle{
+    width:44px;
+    min-width:44px;
+  }
+}
+
+@media(max-width:430px){
+  .admin-kpis{
+    grid-template-columns:1fr 1fr;
+  }
+  .admin-kpis .card strong{
+    font-size:1.2rem;
+  }
+  .account-identity b,
+  .account-identity small{
+    white-space:normal;
+  }
+
+  /* Program set becomes a real mobile card instead of a compressed desktop row. */
+  .program-set{
+    grid-template-columns:1fr 1fr;
+    align-items:end;
+    padding:11px;
+  }
+  .program-set-index{
+    grid-column:1;
+    grid-row:1;
+    justify-self:start;
+  }
+  .program-set-remove{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+  }
+  .program-set .exercise-field{
+    grid-column:1/-1;
+  }
+  .program-set .program-field:nth-of-type(2){grid-column:1}
+  .program-set .program-field:nth-of-type(3){grid-column:2}
+  .program-set .program-field:nth-of-type(4){grid-column:1}
+  .program-set .target-field{grid-column:2}
+  .program-day-body>[data-add-program-set]{
+    width:100%;
+    justify-content:center;
+    min-height:44px;
+    border:1px dashed #29415b;
+    border-radius:10px;
+  }
+}
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V8 — COACH MOBILE / LANDSCAPE HARDENING
+   Fix verificati su rendering 390px: elimina overflow orizzontale
+   nell'header Allenatore e nell'editor mesocicli.
+   ========================================================= */
+
+.coach-shell,
+.coach-shell > *,
+.coach-editor-card,
+.coach-editor-workspace,
+.program-meta,
+.program-editor-calendar,
+#programDays,
+.program-day,
+.program-day-body{
+  min-width:0;
+  max-width:100%;
+}
+.coach-shell-head > div:first-child{
+  min-width:0;
+}
+.coach-shell-head .section-actions{
+  min-width:0;
+}
+.coach-shell-head #athleteSelect{
+  max-width:100%;
+}
+.coach-view-tabs{
+  min-width:0;
+}
+.program-meta input,
+.program-day-head input,
+.program-set input,
+.program-set select{
+  min-width:0;
+  max-width:100%;
+}
+
+/* The mobile calendar is deliberately horizontally scrollable, not the page. */
+.program-editor-calendar{
+  overflow:hidden;
+}
+.program-calendar-strip{
+  max-width:100%;
+}
+
+/* The editor footer must never hide the last exercise/card. */
+.coach-editor-workspace{
+  padding-bottom:26px;
+}
+
+@media(max-width:900px){
+  .coach-shell-head{
+    flex-direction:column;
+    width:100%;
+  }
+  .coach-shell-head > div:first-child{
+    width:100%;
+  }
+  .coach-shell-head .section-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+  }
+  .coach-shell-head #athleteSelect{
+    width:100%;
+    min-width:0;
+  }
+  .coach-view-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+  .coach-view-tabs button{
+    min-width:0;
+    width:100%;
+  }
+}
+
+@media(max-width:620px){
+  .coach-shell{
+    width:100%;
+    overflow-x:hidden;
+  }
+  .coach-shell-head{
+    gap:12px;
+  }
+  .coach-shell-head .section-actions{
+    gap:8px;
+  }
+  .coach-period-switch{
+    width:100%;
+  }
+  .coach-period-switch button{
+    min-width:0;
+  }
+
+  .program-meta{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .program-meta-field,
+  .program-meta-field input,
+  .program-day-field,
+  .program-day-field input{
+    width:100%;
+    min-width:0;
+  }
+
+  .program-editor-calendar .calendar-head{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .program-editor-calendar .calendar-arrows{
+    justify-self:start;
+  }
+
+  .program-calendar-strip{
+    width:100%;
+    max-width:100%;
+    grid-template-columns:repeat(7,64px);
+  }
+
+  .program-day-toggle{
+    min-width:0;
+  }
+  .program-day-toggle > div{
+    min-width:0;
+  }
+  .program-day-toggle h4,
+  .program-day-toggle small{
+    overflow-wrap:anywhere;
+  }
+
+  .program-day-head{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .program-day-head > *{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .program-set{
+    width:100%;
+    max-width:100%;
+  }
+  .program-set .program-field,
+  .program-set .exercise-field,
+  .program-set .target-field{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .coach-editor-actions{
+    max-width:calc(100% - 16px);
+  }
+}
+
+@media(max-width:430px){
+  .program-calendar-strip{
+    grid-template-columns:repeat(7,58px);
+  }
+  .program-calendar-day{
+    min-height:82px;
+    padding:8px;
+  }
+
+  /* On very narrow iPhone screens the editor row becomes a compact 2-column card. */
+  .program-set{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:9px;
+    align-items:end;
+  }
+  .program-set-index{
+    grid-column:1;
+    grid-row:1;
+  }
+  .program-set-remove{
+    grid-column:2;
+    grid-row:1;
+  }
+  .program-set .exercise-field{
+    grid-column:1/-1;
+    grid-row:auto;
+  }
+  .program-set .program-field:nth-of-type(2){grid-column:1}
+  .program-set .program-field:nth-of-type(3){grid-column:2}
+  .program-set .program-field:nth-of-type(4){grid-column:1}
+  .program-set .target-field{grid-column:2}
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  .coach-shell-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);
+    align-items:end;
+  }
+  .coach-shell-head .section-actions{
+    width:100%;
+  }
+  .coach-view-tabs{
+    max-width:420px;
+  }
+
+  /* Sticky footer + bottom nav consumed too much of a short landscape viewport. */
+  .coach-editor-actions{
+    position:static;
+    bottom:auto;
+    margin:10px 0 0;
+  }
+  .coach-editor-workspace{
+    padding-bottom:14px;
+  }
+  .program-editor-calendar{
+    padding:10px 12px;
+  }
+  .program-calendar-day{
+    min-height:70px;
+  }
+}
+
+
+/* V8.1: hard stop to intrinsic-width overflow on real iPhone widths. */
+@media(max-width:620px){
+  .coach-shell-head{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch!important;
+    width:100%!important;
+  }
+  .coach-shell-head > div:first-child{
+    width:100%!important;
+    min-width:0!important;
+  }
+  .coach-shell-head .section-actions{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    align-self:stretch!important;
+  }
+  .coach-shell-head #athleteSelect{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+
+  .coach-view-tabs{
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden;
+  }
+  .coach-view-tabs button{
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+  }
+
+  .program-meta{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .program-meta-field{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .program-meta-field + .program-meta-field{
+    margin-top:10px;
+  }
+  .program-meta-field input{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin-top:6px;
+  }
+
+  .coach-editor-card,
+  .coach-editor-head,
+  .coach-editor-workspace{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+}
+
+
+/* V8.2: checkbox "serie fatta" visually hidden without creating an invisible full-width element. */
+.done-toggle input{
+  width:1px!important;
+  height:1px!important;
+  min-width:1px!important;
+  min-height:1px!important;
+  margin:0!important;
+  padding:0!important;
+  clip-path:inset(50%);
+  overflow:hidden;
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V9 — COACH DETAIL / MOBILE HARDENING
+   ========================================================= */
+
+/* Long mesocycle names must not push breadcrumbs outside iPhone width. */
+.coach-breadcrumb{
+  min-width:0;
+  max-width:100%;
+}
+.coach-breadcrumb .link,
+.coach-breadcrumb b{
+  min-width:0;
+  max-width:min(44vw,360px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Program/day detail: every flexible child is allowed to shrink and wrap. */
+.coach-program-hero > div:first-child,
+.coach-exercise-compare-head > div:first-child,
+.coach-series-disclosure summary > div,
+.coach-day-date,
+.coach-day-volume,
+.coach-day-feeling{
+  min-width:0;
+}
+.coach-program-hero h2,
+.coach-exercise-compare-head h4,
+.coach-compare-panel b,
+.coach-compare-panel span,
+.coach-day-volume b,
+.coach-day-feeling b{
+  overflow-wrap:anywhere;
+}
+.coach-exercise-compare-head .day-state{
+  flex:0 0 auto;
+}
+.coach-series-toggle{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0a141f;
+}
+
+/* Native horizontal regions: contain momentum scroll instead of widening the page. */
+.table-wrap,
+.program-calendar-strip,
+.calendar-strip{
+  max-width:100%;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Admin rows/actions remain readable instead of compressing controls. */
+.account-actions .btn,
+.modal menu .btn,
+.session-detail-actions .btn{
+  min-width:0;
+}
+.modal input,
+.modal select,
+.modal textarea{
+  max-width:100%;
+  min-width:0;
+}
+
+@media(max-width:620px){
+  .coach-breadcrumb{
+    gap:6px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding:0 2px 4px;
+    scrollbar-width:none;
+  }
+  .coach-breadcrumb::-webkit-scrollbar{display:none}
+  .coach-breadcrumb .link,
+  .coach-breadcrumb b{
+    flex:0 1 auto;
+    max-width:52vw;
+  }
+  .coach-breadcrumb > span{
+    flex:0 0 auto;
+  }
+
+  .coach-program-hero{
+    gap:14px;
+  }
+  .coach-day-nav{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:7px;
+  }
+  .coach-day-nav .btn{
+    min-width:0;
+    white-space:normal;
+    line-height:1.15;
+  }
+
+  .coach-exercise-compare-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    gap:10px;
+  }
+  .coach-exercise-compare-head h4{
+    line-height:1.28;
+  }
+  .coach-prescribed-executed{
+    gap:8px;
+  }
+  .coach-compare-panel{
+    padding:10px;
+  }
+
+  .coach-series-disclosure summary{
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .account-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .account-actions .btn{
+    width:100%;
+  }
+
+  .session-detail-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .session-detail-actions .btn{
+    width:100%;
+  }
+  .session-detail-actions .btn.primary:last-child{
+    grid-column:1/-1;
+  }
+}
+
+@media(max-width:430px){
+  .coach-program-hero h2{
+    font-size:1.55rem;
+  }
+  .coach-day-ring-card,
+  .coach-ring-card{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .coach-day-ring-card .coach-ring,
+  .coach-ring-card .coach-ring{
+    width:88px;
+    height:88px;
+    align-self:flex-start;
+  }
+  .coach-overview-kpis.compact{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .coach-overview-kpis.compact .card{
+    min-height:92px;
+  }
+  .coach-overview-kpis.compact .card strong{
+    font-size:1.2rem;
+  }
+  .coach-exercise-compare{
+    padding:12px;
+  }
+  .coach-exercise-compare-head{
+    grid-template-columns:1fr;
+  }
+  .coach-exercise-compare-head .day-state{
+    justify-self:start;
+  }
+  .coach-prescribed-executed{
+    grid-template-columns:1fr;
+  }
+  .coach-compare-panel b{
+    font-size:.76rem;
+  }
+
+  .admin-users-head{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    width:100%;
+  }
+  .account-row{
+    grid-template-columns:1fr!important;
+  }
+  .account-row > *{
+    grid-column:1!important;
+    grid-row:auto!important;
+  }
+  .account-role,
+  .account-context{
+    justify-self:start;
+    text-align:left;
+  }
+  .account-actions{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .set-row input[type="number"],
+  .detail-set-row input[type="number"]{
+    min-height:44px;
+  }
+  .set-feedback-cell,
+  .detail-feelings{
+    min-width:0;
+  }
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  .coach-program-hero{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);
+    align-items:end;
+  }
+  .coach-day-nav{
+    width:100%;
+  }
+  .coach-overview-kpis.compact{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  .coach-overview-kpis.compact .card{
+    min-height:82px;
+    padding:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V10 — SHORT-LANDSCAPE / FLOW QA
+   Compact iPhone landscape navigation and denser modal/editor layouts.
+   ========================================================= */
+
+/* Controls that can be long in Admin/Athlete flows must be allowed to shrink. */
+.account-identity,
+.account-context,
+.session-detail-exercise,
+.session-detail-exercise h3,
+.detail-feelings,
+.program-day-toggle > div{
+  min-width:0;
+}
+.session-detail-exercise h3,
+.account-identity b,
+.account-identity small,
+.exercise-analysis-card>div b,
+.exercise-analysis-card>div small{
+  overflow-wrap:anywhere;
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  /* A full-width bottom bar wastes too much of a 390px-high iPhone screen.
+     Keep the same navigation, but turn it into a compact icon rail. */
+  #content{
+    padding-bottom:calc(62px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav{
+    left:auto;
+    right:max(7px,env(safe-area-inset-right));
+    bottom:max(5px,env(safe-area-inset-bottom));
+    width:max-content;
+    max-width:calc(100vw - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right)));
+    grid-auto-columns:46px;
+    gap:3px;
+    min-height:0;
+    padding:4px;
+    border-radius:14px;
+  }
+  .mobile-nav-item{
+    width:46px;
+    min-height:42px;
+    padding:5px 3px;
+    gap:0;
+  }
+  .mobile-nav-item span{
+    font-size:1.05rem;
+    line-height:1;
+  }
+  .mobile-nav-item small{
+    display:none;
+  }
+  .bottom-session-actions{
+    bottom:calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* Preserve two useful columns in short landscape instead of forcing every
+     Admin/profile field into a very tall single column. */
+  .modal .profile-fields,
+  .modal .measurement-grid,
+  .modal .checkbox-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .modal form,
+  .modal>div{
+    padding:14px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  }
+  .modal label{
+    margin-top:.6rem;
+  }
+  .modal menu,
+  .session-detail-actions{
+    gap:6px;
+  }
+  .modal .btn{
+    min-height:42px;
+  }
+
+  /* Coach editor: keep metadata useful without forcing a vertical stack. */
+  .program-meta{
+    grid-template-columns:minmax(220px,1.5fr) minmax(138px,.75fr) minmax(138px,.75fr);
+    padding:11px;
+  }
+  .coach-editor-head{
+    padding:15px 16px 13px;
+  }
+  .coach-editor-workspace{
+    padding:14px 16px 16px;
+    gap:14px;
+  }
+}
+
+@media(max-width:430px){
+  /* Long saved-session titles and exercise names should never widen the modal. */
+  #sessionDetailBody .card-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+  }
+  #sessionDetailBody .card-head>div{
+    min-width:0;
+  }
+  #sessionDetailBody h2,
+  #sessionDetailBody h3{
+    overflow-wrap:anywhere;
+  }
+}
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V11 — iOS TOUCH / SHORT LANDSCAPE
+   Removes short-landscape navigation collisions and restores
+   44px minimum touch targets without changing app/data logic.
+   ========================================================= */
+
+@media(max-width:620px){
+  .icon-btn{
+    width:44px;
+    min-width:44px;
+  }
+  button.chip,
+  .exercise button.link,
+  .coach-breadcrumb .link{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  /* In a 390px-high iPhone viewport the fixed icon rail still covered
+     editor/training actions. The hamburger/sidebar remains available, so
+     remove the redundant bottom overlay entirely in short landscape. */
+  .mobile-nav{
+    display:none!important;
+  }
+  #content{
+    padding-bottom:max(18px,env(safe-area-inset-bottom));
+  }
+  .bottom-session-actions{
+    bottom:max(8px,env(safe-area-inset-bottom));
+  }
+
+  /* Rotated phones are wider than the portrait media query, so explicitly
+     keep the same touch-target floor here. */
+  .icon-btn{
+    width:44px;
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+  }
+  .nav-item,
+  .btn,
+  .modal .btn,
+  .coach-view-tabs button,
+  .coach-period-switch button,
+  .schedule-view-toggle button,
+  .coach-breadcrumb .link,
+  button.chip,
+  .exercise button.link{
+    min-height:44px;
+  }
+}
+
+
+@media(max-width:620px){
+  /* Form-heavy screens already have the 44px hamburger/sidebar. Keeping a
+     fixed bottom navigator here obscures fields and encourages accidental
+     route changes while editing. */
+  body:has(#content .admin-shell) .mobile-nav,
+  body:has(#content .coach-editor-card) .mobile-nav,
+  body:has(#content .training-grid) .mobile-nav{
+    display:none!important;
+  }
+  body:has(#content .admin-shell) #content,
+  body:has(#content .coach-editor-card) #content,
+  body:has(#content .training-grid) #content{
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+  }
+  body:has(#content .training-grid) .bottom-session-actions{
+    bottom:max(10px,env(safe-area-inset-bottom));
+  }
+}
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V12 — SESSION EDIT / MODAL SAFETY QA
+   Fixes touch targets and short-landscape editing without changing data logic.
+   ========================================================= */
+
+/* Feedback is a primary interaction during training: keep the full target at
+   the iOS-recommended 44px floor on every viewport. */
+.set-feeling-btn{
+  min-width:44px;
+  min-height:44px;
+}
+
+/* Completed-set checkboxes were tiny native controls. Keep a compact visual
+   checkbox while making the entire cell a stable touch target. */
+.detail-completed-toggle{
+  min-width:44px;
+  min-height:44px;
+  display:grid!important;
+  place-items:center;
+  margin:0!important;
+  padding:0!important;
+  cursor:pointer;
+}
+.detail-completed-toggle input[type="checkbox"]{
+  width:24px;
+  height:24px;
+  min-width:24px;
+  min-height:24px;
+  margin:0;
+  padding:0;
+  accent-color:var(--blue);
+}
+
+/* Admin's generic input rule made toggle checkboxes look like full-width text
+   fields. Restore a normal checkbox while preserving a 44px label target. */
+.toggle{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-height:44px;
+}
+.toggle input[type="checkbox"]{
+  flex:0 0 22px;
+  width:22px!important;
+  height:22px!important;
+  min-width:22px!important;
+  min-height:22px!important;
+  padding:0!important;
+  margin:0!important;
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  /* iPhone Plus/Max landscape can be wider than the 900px tablet breakpoint.
+     Force completed-session editing into the same touch-safe 3-column layout. */
+  .detail-set-head,
+  .detail-set-row{
+    grid-template-columns:38px minmax(72px,1fr) minmax(72px,1fr);
+    align-items:center;
+  }
+  .detail-set-head>*:nth-child(n+4){display:none}
+  .detail-set-row>*:nth-child(4){
+    grid-column:1;
+    grid-row:2;
+    justify-self:center;
+  }
+  .detail-set-row>*:nth-child(5){
+    grid-column:2/-1;
+    grid-row:2;
+  }
+  .detail-set-row input[type="number"]{
+    min-width:72px;
+  }
+
+  /* Long Admin edit forms scroll inside the dialog. Keep Cancel/Save visible
+     instead of forcing the user to scroll to the final pixel of the form. */
+  .modal menu{
+    position:sticky;
+    bottom:0;
+    z-index:4;
+    background:#0c1621;
+    padding:10px 0 max(6px,env(safe-area-inset-bottom));
+    margin-bottom:0;
+    box-shadow:0 -12px 24px rgba(3,10,18,.32);
+  }
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V13 — iPAD / MODAL ACTION SAFETY
+   Extends the approved mobile interaction model to iPad-size
+   viewports without changing business logic or data flows.
+   ========================================================= */
+
+/* When a modal is open, the route navigator is background UI and should not
+   compete visually or accept accidental taps on iPhone/iPad. */
+body:has(dialog[open]) .mobile-nav{
+  display:none!important;
+}
+
+@media(max-width:1180px){
+  /* 1024px iPad landscape uses the persistent sidebar. Give its primary
+     actions the same 44px interaction floor used on iPhone. */
+  .nav-item{
+    min-height:44px;
+  }
+  .sidebar-logout{
+    width:44px;
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+  }
+
+  /* Long Admin and completed-session dialogs must keep their decision actions
+     visible while their content scrolls. This also covers 768/820/1024px iPad
+     widths that were outside the phone-only 620px rule. */
+  .modal{
+    scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  }
+  .modal menu,
+  .session-detail-actions{
+    position:sticky;
+    bottom:0;
+    z-index:8;
+    background:#0c1621;
+    padding:10px 0 max(6px,env(safe-area-inset-bottom));
+    margin-bottom:0;
+    box-shadow:0 -12px 24px rgba(3,10,18,.32);
+  }
+  .modal menu .btn,
+  .session-detail-actions .btn{
+    min-height:44px;
+  }
+}
+
+/* V13.1 — tablet touch parity. iPad widths previously fell outside the
+   phone-only 620px touch rules, leaving 30–43px controls in active flows. */
+@media(max-width:1180px){
+  .icon-btn,
+  .btn,
+  .coach-view-tabs button,
+  .coach-period-switch button,
+  .schedule-view-toggle button,
+  .coach-breadcrumb .link,
+  button.chip,
+  .exercise button.link,
+  .program-day-toggle{
+    min-height:44px;
+  }
+  .icon-btn{
+    width:44px;
+    min-width:44px;
+  }
+  .coach-period-switch button{
+    min-width:44px;
+  }
+}
+
+/* The form-heavy screens already have the sidebar/hamburger on every viewport
+   where the bottom navigator exists (<=900px). Extend the phone behaviour to
+   iPad portrait so navigation cannot cover editing controls. */
+@media(max-width:900px){
+  body:has(#content .admin-shell) .mobile-nav,
+  body:has(#content .coach-editor-card) .mobile-nav,
+  body:has(#content .training-grid) .mobile-nav{
+    display:none!important;
+  }
+  body:has(#content .admin-shell) #content,
+  body:has(#content .coach-editor-card) #content,
+  body:has(#content .training-grid) #content{
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+  }
+  body:has(#content .training-grid) .bottom-session-actions{
+    bottom:max(10px,env(safe-area-inset-bottom));
+  }
+}
+
+/* V13.2 — close the remaining tablet touch gaps found by Chromium QA. */
+@media(max-width:1180px){
+  .account-actions .btn{
+    min-height:44px;
+  }
+  .exercise button.link{
+    min-width:44px;
+  }
+}
+
+/* Between phone and desktop, explicit grid placement avoids the Serie field
+   falling into the 38px remove-button column on iPad portrait. */
+@media(min-width:431px) and (max-width:900px){
+  .program-set{
+    grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 44px;
+  }
+  .program-set-index{
+    grid-column:1;
+    grid-row:1;
+  }
+  .program-set .exercise-field{
+    grid-column:2/4;
+    grid-row:1;
+  }
+  .program-set label:has(input[data-program-set$="|series"]){
+    grid-column:2;
+    grid-row:2;
+  }
+  .program-set label:has(input[data-program-set$="|reps"]){
+    grid-column:3;
+    grid-row:2;
+  }
+  .program-set label:has(select[data-program-set$="|mode"]){
+    grid-column:2;
+    grid-row:3;
+  }
+  .program-set .target-field{
+    grid-column:3;
+    grid-row:3;
+  }
+  .program-set-remove{
+    grid-column:4;
+    grid-row:1;
+  }
+}
+@media(min-width:431px) and (max-width:900px){
+  .program-set-remove{
+    width:44px;
+    min-width:44px;
+  }
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V14 — iPAD LONG-CONTENT / TOUCH QA
+   Keeps the approved redesign readable with long real-world labels and
+   closes the remaining 38–42px Coach editor touch targets.
+   ========================================================= */
+
+/* Sidebar identity must never widen the fixed navigation rail. */
+.profile > div:nth-child(2){
+  min-width:0;
+}
+.profile b,
+.profile small{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+@media(max-width:1180px){
+  /* Two-column Admin/Coach detail layouts became too narrow on iPad landscape
+     once realistic long labels were used. Stack the work areas before content
+     starts clipping inside cards. */
+  .admin-grid,
+  .coach-detail-grid{
+    grid-template-columns:1fr;
+  }
+
+  /* Form controls inside tablet cards must be allowed to shrink below their
+     browser intrinsic width (notably date inputs on Chromium/WebKit). */
+  .account-form,
+  .account-form label,
+  .profile-fields,
+  .profile-fields > label,
+  .measurement-grid,
+  .measurement-grid > label{
+    min-width:0;
+  }
+  .account-form input,
+  .account-form select,
+  .account-form textarea,
+  .profile-fields input,
+  .profile-fields select,
+  .measurement-grid input,
+  .measurement-grid select{
+    min-width:0;
+    max-width:100%;
+  }
+
+  /* Remaining Coach editor targets found by tablet/phone stress QA. */
+  .program-set-remove{
+    width:44px;
+    min-width:44px;
+    min-height:44px;
+  }
+  .program-day-body>[data-add-program-set]{
+    min-height:44px;
+    padding:.55rem .35rem;
+  }
+}
+
+/* V14.1 — operative footer must not block Coach editor controls.
+   The mobile nav is already hidden on editor screens, so the older 82px
+   offset is no longer valid. Reserve scroll space behind the sticky actions. */
+@media(max-width:900px){
+  body:has(#content .coach-editor-card) .coach-editor-actions{
+    bottom:max(10px,env(safe-area-inset-bottom));
+  }
+  body:has(#content .coach-editor-card) .coach-editor-workspace{
+    padding-bottom:132px;
+    scroll-padding-bottom:132px;
+  }
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V15 — SAVED SESSION / MOBILE NAV QA
+   Full-page completed-session review is an operative screen: on iPhone/iPad
+   the fixed route navigator must not cover set controls or sticky actions.
+   ========================================================= */
+@media(max-width:900px){
+  body:has(#content #backSavedSession) .mobile-nav{
+    display:none!important;
+  }
+  body:has(#content #backSavedSession) #content{
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+  }
+  body:has(#content #backSavedSession) .session-detail-actions{
+    bottom:max(10px,env(safe-area-inset-bottom));
+  }
+}
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V16 — iOS STANDALONE / SAFE-AREA QA
+   Keeps the approved login redesign clear of notch/home-indicator zones and
+   avoids the tall stacked login layout on short iPhone landscape screens.
+   ========================================================= */
+@media(max-width:900px){
+  .login-visual{
+    padding-top:max(22px,env(safe-area-inset-top));
+    padding-left:max(22px,env(safe-area-inset-left));
+    padding-right:max(22px,env(safe-area-inset-right));
+  }
+  .login-visual .hero-copy{
+    left:max(22px,env(safe-area-inset-left));
+    right:max(22px,env(safe-area-inset-right));
+  }
+}
+
+@media(orientation:landscape) and (min-width:600px) and (max-width:950px) and (max-height:520px){
+  .login-shell{
+    grid-template-columns:minmax(0,.82fr) minmax(360px,1.18fr);
+    min-height:100dvh;
+    align-items:stretch;
+  }
+  .login-visual,
+  .login-panel{
+    min-height:100dvh;
+  }
+  .login-visual{
+    padding-top:max(14px,env(safe-area-inset-top));
+    padding-bottom:max(14px,env(safe-area-inset-bottom));
+  }
+  .login-panel{
+    padding-top:max(10px,env(safe-area-inset-top));
+    padding-right:max(14px,env(safe-area-inset-right));
+    padding-bottom:max(10px,env(safe-area-inset-bottom));
+    padding-left:14px;
+  }
+  .login-card{
+    width:min(100%,430px);
+    padding:16px 18px;
+    border-radius:16px;
+  }
+  .login-card>.eyebrow,
+  .login-card>p.muted{
+    display:none;
+  }
+  .login-card h2{
+    font-size:1.55rem;
+    margin-bottom:.35rem;
+  }
+  .login-card label{
+    margin-top:.48rem;
+    gap:.3rem;
+    font-size:.74rem;
+  }
+  .login-card input{
+    min-height:44px;
+    padding:.56rem .72rem;
+  }
+  .login-card .btn.wide{
+    min-height:44px;
+    margin-top:.58rem;
+  }
+  .login-help{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    margin-top:.1rem;
+  }
+  .hero-copy{
+    bottom:max(14%,calc(env(safe-area-inset-bottom) + 18px));
+    max-width:min(300px,calc(100% - 44px));
+  }
+  .hero-copy h1{
+    font-size:clamp(1.9rem,4.6vw,2.55rem);
+    margin-bottom:.55rem;
+  }
+  .hero-copy p:last-child{
+    font-size:.78rem;
+    line-height:1.35;
+  }
+  .barbell{
+    left:max(22px,env(safe-area-inset-left));
+    bottom:max(8px,env(safe-area-inset-bottom));
+    width:120px;
+  }
+}
+
+/* V16.1 — landscape notch protection for authenticated screens.
+   The topbar already respects left/right insets; the content rail must do the
+   same or cards can sit underneath the iPhone sensor housing in landscape. */
+@media(max-width:900px){
+  #content{
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right));
+  }
+}
+
+/* WEIGHTLIFTING REDESIGN V17 — iOS rotation state retention is handled in main.js. */
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V18 — compact 14-day calendars, swipe, back navigation
+   ========================================================= */
+.topbar-leading{display:flex;align-items:center;gap:8px;min-width:0}
+.topbar-title{min-width:0;flex:1}
+.back-screen{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid rgba(71,132,255,.18);border-radius:11px;background:rgba(59,124,255,.06);color:#6fa3ff;font-weight:850;white-space:nowrap}
+.back-screen span{font-size:1rem;line-height:1}
+.back-screen small{font-size:.7rem;font-weight:850}
+.back-screen:hover{background:rgba(59,124,255,.11);border-color:rgba(71,132,255,.32)}
+.back-screen.is-disabled,.back-screen:disabled{opacity:.32;cursor:default}
+.calendar-strip,.program-calendar-strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-day,.program-calendar-day{min-height:58px;padding:6px 7px;border-radius:10px}
+.calendar-day strong,.program-calendar-day strong{font-size:.94rem;line-height:1}
+.calendar-day small,.program-calendar-day small{font-size:.56rem}
+.calendar-day span,.program-calendar-day span{font-size:.58rem}
+.calendar-day i,.program-calendar-day i{width:17px;height:17px;font-size:.6rem}
+.calendar-day.scheduled:not(.today){background:rgba(53,201,138,.085);border-color:rgba(53,201,138,.30)}
+.calendar-day.today,.program-calendar-day.today{background:rgba(255,82,104,.11)!important;border-color:rgba(255,82,104,.65)!important;box-shadow:0 0 0 2px rgba(255,82,104,.12)!important}
+.calendar-day.today strong,.program-calendar-day.today strong{color:#ff8292}
+.program-calendar-day.has-day:not(.today){background:rgba(53,201,138,.075);border-color:rgba(53,201,138,.32)}
+.program-calendar-day.has-day:not(.today) i{background:rgba(53,201,138,.14);color:#5be0a4}
+.calendar-swipe-surface{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.program-calendar-empty-state{margin-top:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed rgba(93,145,255,.28);border-radius:11px;background:rgba(62,118,206,.055)}
+.program-calendar-empty-state>div{display:grid;gap:2px;min-width:0}
+.program-calendar-empty-state small{font-size:.58rem;letter-spacing:.11em;color:#7891ad;font-weight:900}
+.program-calendar-empty-state b{font-size:.84rem;color:#edf5ff}
+.program-calendar-empty-state span{font-size:.68rem;color:#8ea0b4}
+.coach-day-kind{display:block;color:#6fa3ff;font-size:.61rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase;margin-bottom:2px}
+.coach-day-full-date{display:block;color:#f3f7fb!important;font-size:.93rem!important;line-height:1.2;font-weight:900}
+.coach-day-date small{margin-top:3px}
+@media(max-width:760px){
+  .back-screen small{display:none}
+  .back-screen{width:44px;min-width:44px;padding:0;justify-content:center}
+  .calendar-strip,.program-calendar-strip{gap:4px}
+  .calendar-day,.program-calendar-day{min-height:54px;padding:5px}
+  .program-calendar-empty-state{align-items:stretch;flex-direction:column}
+  .program-calendar-empty-state .btn{width:100%}
+}
+@media(max-width:430px){
+  .calendar-day,.program-calendar-day{min-height:50px;padding:4px}
+  .calendar-day strong,.program-calendar-day strong{font-size:.88rem}
+  .calendar-day span,.program-calendar-day span{display:none}
+  .calendar-day i,.program-calendar-day i{width:15px;height:15px;font-size:.54rem}
+}
+
+/* V18.1 — calendar summary remains legible with the compact 14-day grid. */
+.calendar-week-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-bottom:7px}
+.calendar-week-meta>div:first-child{display:grid;gap:2px;min-width:0}
+.calendar-week-meta>div:first-child b{color:#dce6f0;line-height:1.15}
+.calendar-week-meta>div:first-child small{display:block;line-height:1.3}
+.calendar-status-legend{justify-content:flex-end;gap:8px}
+@media(max-width:620px){
+  .calendar-week-meta{grid-template-columns:1fr;align-items:start;gap:5px}
+  .calendar-status-legend{justify-content:flex-start;gap:9px;font-size:.61rem}
+}
+
+
+/* WEIGHTLIFTING REDESIGN V19 — read-only calendar selection + explicit day edit */
+.program-calendar-day-preview{margin-top:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(93,145,255,.22);border-radius:11px;background:rgba(62,118,206,.05)}
+.program-calendar-day-preview>div{display:grid;gap:2px;min-width:0}
+.program-calendar-day-preview small{font-size:.58rem;letter-spacing:.11em;color:#70a5ff;font-weight:900}
+.program-calendar-day-preview b{font-size:.88rem;color:#f0f6ff}
+.program-calendar-day-preview span{font-size:.69rem;color:#92a3b6;white-space:normal}
+.program-day-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.program-day-summary .program-day-toggle{width:100%;text-align:left}
+.program-day-edit-button{margin-right:10px;min-height:44px}
+@media(max-width:620px){.program-calendar-day-preview{align-items:stretch;flex-direction:column}.program-calendar-day-preview .btn{width:100%}.program-day-summary{grid-template-columns:1fr}.program-day-edit-button{margin:0 10px 10px;width:calc(100% - 20px)}}
+
+/* ===== WEIGHTLIFTING REDESIGN V20 · DAY READ-ONLY VIEW ===== */
+.program-day-readonly{display:grid;gap:14px;padding:2px 0 4px}
+.program-day-readonly-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:12px}
+.program-day-readonly-head>div{border:1px solid rgba(116,159,196,.16);background:rgba(10,27,42,.46);border-radius:14px;padding:12px 14px;display:grid;gap:5px;min-width:0}
+.program-day-readonly-head small{font-size:10px;letter-spacing:.12em;color:#7191ac;font-weight:800}
+.program-day-readonly-head b{font-size:14px;color:#f2f7fb;overflow-wrap:anywhere}
+.program-day-readonly-list{display:grid;gap:8px}
+.program-day-readonly-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;border:1px solid rgba(116,159,196,.14);border-radius:13px;padding:10px 12px;background:rgba(8,22,35,.38)}
+.program-day-readonly-index{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(91,153,255,.11);color:#78aaff;font-size:12px;font-weight:900}
+.program-day-readonly-row>div{display:grid;gap:3px;min-width:0}
+.program-day-readonly-row b{font-size:14px;color:#f4f7fb;overflow-wrap:anywhere}
+.program-day-readonly-row small{font-size:12px;color:#8ea4b8;overflow-wrap:anywhere}
+.program-day.collapsed .schedule-chevron{transform:rotate(0deg)}
+.program-day.expanded .schedule-chevron{transform:rotate(90deg)}
+@media(max-width:620px){
+  .program-day-readonly-head{grid-template-columns:1fr}
+  .program-day-readonly-row{grid-template-columns:32px minmax(0,1fr);padding:10px}
+}
+
+/* WEIGHTLIFTING REDESIGN V21 — Athlete insert-workout date flow */
+.athlete-hero-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.athlete-hero-actions .btn{min-height:44px}
+#insertWorkoutDialog form{max-width:520px}
+#insertWorkoutDialog input[type="date"],#insertWorkoutDialog input[type="text"]{min-height:46px}
+@media(max-width:620px){
+  .athlete-hero-actions{width:100%;display:grid;grid-template-columns:1fr;gap:8px}
+  .athlete-hero-actions .btn,.athlete-hero-actions .hero-completed{width:100%;justify-content:center}
+}
+
+
+/* =========================================================
+   WEIGHTLIFTING REDESIGN V22 — FLOW CLARITY / QA HARDENING
+   Approved visual language only: clearer historical-session date,
+   safer athlete insert flow, and touch/readability parity.
+   ========================================================= */
+.form-message.context{
+  color:#9fc1ff;
+  border:1px solid rgba(91,153,255,.18);
+  background:rgba(70,126,226,.08);
+  border-radius:10px;
+  padding:9px 10px;
+}
+.training-session-head .eyebrow{
+  color:#7faeff;
+  overflow-wrap:anywhere;
+}
+.training-session-head>div:first-child{
+  min-width:0;
+}
+.today-workout-link[aria-expanded=\"true\"]{
+  color:#fff;
+}
+#insertWorkoutDialog .form-message:empty{
+  display:none;
+}
+@media(max-width:620px){
+  .training-session-head{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .training-session-head .session-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .training-session-head .session-actions .btn{
+    width:100%;
+  }
+  #insertWorkoutDialog menu{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  #insertWorkoutDialog menu .btn{
+    width:100%;
+  }
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  .training-session-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:12px;
+  }
+  .training-session-head .session-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-width:300px;
+  }
+  #insertWorkoutDialog form{
+    max-width:min(620px,calc(100vw - 24px));
+  }
+}
+
+/* Central blocking progress overlay for every async save/update action. */
+.busy-overlay{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;background:rgba(3,9,16,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .16s ease,visibility .16s ease}
+.busy-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
+.busy-card{width:min(92vw,430px);padding:22px 22px 18px;border:1px solid var(--line-strong);border-radius:18px;background:rgba(11,24,37,.97);box-shadow:0 24px 70px rgba(0,0,0,.42);display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px 14px;align-items:center}
+.busy-copy{min-width:0;display:grid;gap:4px}.busy-copy strong{font-size:1rem;line-height:1.25;color:var(--text)}.busy-copy small{font-size:.76rem;line-height:1.35;color:#9aabba}
+.busy-spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(108,156,255,.2);border-top-color:#6c9cff;animation:busy-spin .72s linear infinite}
+.busy-progress{grid-column:1/-1;height:7px;border-radius:999px;overflow:hidden;background:#152536;position:relative}
+.busy-progress i{position:absolute;inset:0 auto 0 -42%;width:42%;border-radius:999px;background:linear-gradient(90deg,transparent,#6c9cff,transparent);animation:busy-slide 1.05s ease-in-out infinite}
+body.app-busy{cursor:progress;overflow:hidden}
+body.app-busy #shell,body.app-busy #login{user-select:none}
+@keyframes busy-spin{to{transform:rotate(360deg)}}
+@keyframes busy-slide{0%{left:-42%}100%{left:100%}}
+@media(prefers-reduced-motion:reduce){.busy-spinner{animation-duration:1.8s}.busy-progress i{animation:none;left:0;width:100%;opacity:.7}}
+@media(max-width:620px){.busy-overlay{padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}.busy-card{width:min(100%,390px);padding:20px 18px 17px;border-radius:16px;grid-template-columns:36px minmax(0,1fr)}.busy-spinner{width:34px;height:34px}.busy-copy strong{font-size:.96rem}.busy-copy small{font-size:.74rem}}
+
+/* V22.3 - Free workout: one input row per load */
+.free-load-exercise>.card-head{margin-bottom:12px}.load-entry-help{margin-top:5px;max-width:620px}.load-entry-row{padding:14px;margin-top:10px}.load-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.load-entry-head b{font-size:.72rem;letter-spacing:.08em;color:#8fa2b6}.load-entry-head small{display:block;margin-top:3px}.load-entry-grid{display:grid;grid-template-columns:minmax(84px,.75fr) auto minmax(118px,1fr) auto minmax(112px,1fr);gap:10px;align-items:end}.load-entry-grid label{display:grid;gap:5px;min-width:0}.load-entry-grid label>span{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:850;color:#8798aa}.load-entry-grid input{width:100%;min-width:0;font-size:1.05rem;font-weight:850;text-align:center}.load-multiply{font-size:1.3rem;font-weight:900;color:#64788d;padding-bottom:.62rem}.load-series-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#dfe7ef)}.load-series-item{display:flex;align-items:center;gap:6px;min-width:0}.series-done-pill{position:relative;display:inline-flex;min-height:42px}.series-done-pill input{position:absolute;opacity:0;pointer-events:none}.series-done-pill span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:42px;padding:0 .7rem;border:1px solid var(--line,#dfe7ef);border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;background:#0d1824;color:#b8c5d2}.series-done-pill input:checked+span{border-color:#31b77a;background:rgba(25,174,112,.12);color:#48c98f}.series-done-pill:has(input:focus-visible) span{outline:2px solid #4b83f3;outline-offset:2px}.load-series-item .set-feedback-cell.collapsed{display:none}.load-series-item .set-feedback-cell.enabled{display:flex;gap:4px}.load-series-item .set-feeling-btn{min-width:38px;min-height:38px;padding:.3rem .4rem}
+
+@media(max-width:620px){.free-load-exercise>.card-head{gap:10px}.free-load-exercise>.card-head>.btn{width:100%}.load-entry-row{padding:12px}.load-entry-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px}.load-entry-grid label>span{font-size:.61rem}.load-entry-grid input{font-size:1rem;padding-left:.4rem;padding-right:.4rem}.load-multiply{font-size:1rem;padding-bottom:.7rem}.load-series-strip{gap:7px}.load-series-item{width:100%;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,#dfe7ef)}.load-series-item:last-child{border-bottom:0}.series-done-pill span{min-width:60px}.load-series-item .set-feedback-cell.enabled{flex:1;justify-content:flex-end;flex-wrap:wrap}.load-series-item .set-feeling-btn{min-width:40px;min-height:40px}}
+
+@media(prefers-color-scheme:dark){.series-done-pill span{background:#0d1824;border-color:var(--line);color:#b8c5d2}}
+
+/* V22.4 — explicit free-workout edit + consolidated load entry */
+.load-rule-badge{display:inline-flex;align-items:center;min-height:30px;padding:0 .7rem;border-radius:999px;border:1px solid rgba(110,162,255,.35);background:rgba(110,162,255,.09);font-size:.68rem;font-weight:900;letter-spacing:.06em;color:#9ec0ff;white-space:nowrap}
+.load-entry-grid{grid-template-columns:minmax(84px,.75fr) auto minmax(100px,.9fr) auto minmax(112px,1fr) auto}
+.load-apply-btn{min-height:44px;align-self:end;white-space:nowrap}
+.load-row-note{margin:10px 0 0;font-size:.78rem;color:#8294a8}
+.free-workout-label{display:inline-flex;margin-top:6px;padding:.28rem .5rem;border-radius:999px;background:rgba(73,215,157,.1);border:1px solid rgba(73,215,157,.25);color:#45c88f!important;font-size:.63rem!important;font-weight:900;letter-spacing:.08em}
+@media(max-width:620px){.load-entry-head{align-items:flex-start;flex-direction:column}.load-entry-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);}.load-entry-grid .load-apply-btn{grid-column:1/-1;width:100%;margin-top:2px}.load-rule-badge{white-space:normal}.history-actions{width:100%}.history-actions .btn{flex:1;min-width:132px}}
+
+.app-version-chip{display:inline-flex;align-items:center;min-height:30px;padding:0 .55rem;border-radius:999px;border:1px solid rgba(110,162,255,.26);background:rgba(110,162,255,.08);font-size:.68rem;font-weight:900;letter-spacing:.04em;color:#9ebeff}
+@media(max-width:620px){.app-version-chip{display:inline-flex}.top-actions .date-chip{display:none}}
+
+/* V22.5 — saved workouts, load deletion, athlete pull-to-refresh */
+.pull-refresh-indicator{--pull-progress:0;position:fixed;z-index:45;left:50%;top:86px;display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 13px;border:1px solid rgba(116,162,221,.24);border-radius:999px;background:rgba(7,17,28,.94);color:#cfe0f2;box-shadow:0 12px 30px rgba(0,0,0,.26);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transform:translate(-50%,calc(-22px + (var(--pull-progress) * 24px))) scale(calc(.94 + (var(--pull-progress) * .06)));transition:opacity .12s ease,transform .12s ease}.pull-refresh-indicator.visible{opacity:calc(.35 + (var(--pull-progress) * .65))}.pull-refresh-indicator.ready{border-color:rgba(66,207,145,.46);color:#8ae3b8}.pull-refresh-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(69,129,220,.14);font-size:16px;transform:rotate(calc(var(--pull-progress) * 210deg))}.pull-refresh-indicator b{font-size:.72rem;white-space:nowrap}.pull-refresh-hint{display:block;margin-top:12px;color:#7890a7}.saved-training-card,.schedule-card{margin-top:16px}.training-saved-list{display:grid;gap:10px}.training-saved-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,20,31,.56)}.training-saved-copy{min-width:0}.training-saved-copy h4{margin:3px 0 7px;font-size:1rem}.training-saved-meta{display:flex;gap:7px;flex-wrap:wrap}.training-saved-meta span{display:inline-flex;padding:4px 7px;border-radius:999px;border:1px solid rgba(128,154,181,.18);background:rgba(255,255,255,.025);color:#8296aa;font-size:.65rem;font-weight:800}.training-saved-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.load-entry-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.pull-refresh-indicator{top:calc(max(74px, env(safe-area-inset-top) + 62px));max-width:calc(100vw - 32px)}.training-saved-row{align-items:flex-start;flex-direction:column}.training-saved-actions{width:100%;justify-content:flex-start}.training-saved-actions .btn{flex:1;min-width:110px}.load-entry-tools{width:100%;justify-content:space-between}}
+
+/* V22.6 — fresh history, dual-edge refresh, exercise replacement */
+.card-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.session-detail-exercise-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.session-detail-exercise-head>div{min-width:0}
+.session-detail-exercise-head h3{margin:0 0 3px}
+.exercise-replace-current{display:grid;gap:4px;padding:12px 14px;margin:4px 0 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.exercise-replace-current small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.exercise-replace-current b{font-size:1rem}
+@media(max-width:900px){.card-head-actions{width:100%;justify-content:flex-start}.card-head-actions .btn{flex:1;min-width:132px}.session-detail-exercise-head{align-items:stretch;flex-direction:column}.session-detail-exercise-head .btn{width:100%}}
+
+
+/* V22.8 — personal sessions synced into coach mesocycle + Option A: completed-session actions readable on mobile */
+.session-detail-actions.viewing{display:grid;grid-template-columns:1fr;gap:10px;width:100%;align-items:stretch}
+.saved-session-actions-primary{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+.saved-session-actions-primary .btn{width:100%;min-height:52px;font-size:.92rem;font-weight:900;white-space:normal;text-align:center;line-height:1.15}
+.saved-session-actions-secondary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.saved-session-actions-secondary .btn{width:100%;min-width:0;min-height:48px;padding:.72rem .62rem;white-space:normal;text-align:center;line-height:1.15;font-size:.78rem}
+.session-detail-actions.editing .saved-session-actions-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.extra-exercise-card.focus-pulse{animation:quickAddFocusPulse 1.35s ease-out}
+@keyframes quickAddFocusPulse{0%{box-shadow:0 0 0 0 rgba(78,140,255,.5)}45%{box-shadow:0 0 0 7px rgba(78,140,255,.16)}100%{box-shadow:0 0 0 0 rgba(78,140,255,0)}}
+@media(max-width:760px){
+  .session-detail-actions.viewing{gap:9px}
+  .saved-session-actions-secondary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .saved-session-actions-secondary .btn{min-height:50px;font-size:.82rem}
+}
+@media(max-width:390px){
+  .saved-session-actions-secondary{grid-template-columns:1fr 1fr}
+  .saved-session-actions-primary .btn{font-size:.88rem}
+  .saved-session-actions-secondary .btn{font-size:.78rem;padding:.68rem .5rem}
+}
+@media(prefers-reduced-motion:reduce){.extra-exercise-card.focus-pulse{animation:none}}
+
+
+/* ========================================================================
+   V22.10 — DARK PERFORMANCE
+   Reverts the Light Performance experiment while preserving the newer layouts.
+   Deep graphite surfaces + stronger hierarchy for iPhone readability.
+   ======================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#050a10;
+  --bg2:#07101a;
+  --surface:#0b1520;
+  --surface2:#0f1c29;
+  --surface3:#142638;
+  --card:#0d1824;
+  --text:#f5f8fc;
+  --muted:#9aa9bb;
+  --line:#203142;
+  --line-strong:#2d4358;
+  --blue:#4386ff;
+  --blue2:#216ff2;
+  --sky:rgba(67,134,255,.14);
+  --green:#43d49a;
+  --red:#ff6d82;
+  --amber:#ffc15b;
+  --violet:#a78bfa;
+  --shadow:0 16px 38px rgba(0,0,0,.30);
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(circle at 86% -8%,rgba(46,111,224,.13),transparent 30rem),linear-gradient(180deg,#07111b 0,#050a10 100%);color:var(--text)}
+.muted{color:var(--muted)!important}.eyebrow{color:#8297ad}
+#content{color:var(--text)}
+
+/* Stronger separation between screen, card and nested content without going light. */
+.card,.athlete-glass,.coach-glass,.schedule-card,.mesocycle-card,.program-day,.history-card,
+.exercise-search-result,.extra-exercise-card,.session-detail-exercise,.coach-day-row,.coach-exercise-compare,
+.account-row,.block,.exercise,.program-set,.coach-context-strip>span,.exercise-analysis-card,.coach-compare-panel,
+.coach-exercise-compare-grid.compact>div,.pr-kpis>div,.pr-delta-item,.pr-history-card tr,
+.training-saved-row,.schedule-day,.schedule-exercise,.prescription-group,.calendar-detail,
+.coach-editor-card,.coach-series-disclosure,.check-card{
+  color:var(--text);background:#0d1824;border-color:var(--line);box-shadow:none;
+}
+.card{box-shadow:0 12px 32px rgba(0,0,0,.20)}
+.card:hover,.coach-day-row:hover{background:#0f1b28;border-color:#2a4156}
+.empty,.history-empty,.empty-inline,.empty-trend{background:#0c1722;border-color:var(--line);color:var(--text)}
+.row,.schedule-day-body,.program-day-body,.mesocycle-open,.exercise>.block-head,.set-row,.detail-set-row,
+.coach-series-disclosure,.coach-series-body{border-color:var(--line)}
+
+/* Header/navigation remain the darkest surfaces. */
+.shell{background:var(--bg)}.main{background:transparent}
+.topbar{background:rgba(6,14,23,.96);border-bottom:1px solid #172738;box-shadow:0 8px 24px rgba(0,0,0,.25);color:#fff}
+.topbar h1,.topbar-title h1{color:#fff}.topbar .eyebrow{color:#869bb1}
+.topbar .icon-btn{background:#101e2c;border-color:#263b50;color:#edf5fd}
+.sync-state,.date-chip,.app-version-chip{background:#0e1b28;border-color:#25394c;color:#c8d5e2}
+.app-version-chip{color:#9fc1ff}
+.sidebar{background:linear-gradient(180deg,#06111c 0%,#091827 68%,#050d16 100%)}
+
+/* Hero keeps depth but increases text/readability. */
+.hero,.hero.athlete-hero,.coach-program-hero,.profile-summary{
+  color:#fff;border:1px solid #1f3448;box-shadow:0 18px 44px rgba(0,0,0,.28);
+}
+.hero.athlete-hero{background-image:linear-gradient(90deg,rgba(4,14,24,.98) 0%,rgba(6,22,36,.90) 48%,rgba(6,22,36,.30) 100%),var(--athlete-hero-image)}
+.hero p,.hero.athlete-hero p,.profile-summary .muted{color:#b8c6d6!important}
+.today-workout-text{background:rgba(8,20,31,.78);border-color:#24394d;color:#eef5fc;backdrop-filter:blur(10px)}
+
+/* Readable forms and grouped training rows. */
+input,select,textarea{background:#09141f;color:#f5f8fc;border-color:#2a3f53;caret-color:#78aaff}
+input::placeholder,textarea::placeholder{color:#6f8296}
+input:focus,select:focus,textarea:focus{border-color:#4d86ff;box-shadow:0 0 0 3px rgba(67,134,255,.16)}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:#f5f8fc;box-shadow:0 0 0 1000px #09141f inset}
+input[type="date"]{color-scheme:dark}option{background:#09141f;color:#f5f8fc}
+.login-card label,.modal label,.account-form label,.profile-fields label,.program-field,.exercise-field,.target-field{color:#c4cfdb}
+.btn.ghost,.icon-btn{background:#101c29;color:#e1e9f2;border-color:#2a3d51}.btn.ghost:hover,.icon-btn:hover{background:#142435}
+.btn.danger{background:#32131b;color:#ff8292;border-color:#65303d}.link{color:#78aaff}
+.chip{background:#101d2a;border-color:#28415a;color:#bdd4ff}.chip:hover{background:#14283b;border-color:#3a5f82}
+
+/* Training editor: keep the newer grouped layout, but on graphite surfaces. */
+.training-session-head{background:linear-gradient(180deg,#0e1b28,#0b1621);border:1px solid #263b4f;border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+.training-session-head .eyebrow{color:#8eb5ff}.training-session-head h2{color:#fff}
+.session-status{color:#92a4b7}.session-status b{color:#f5f8fc}
+.exercise,.free-load-exercise{background:#0d1824;border:1px solid #23384b;box-shadow:0 8px 22px rgba(0,0,0,.15)}
+.block,.load-entry-row{background:#101d2a;border-color:#263b4e}
+.load-entry-head b{color:#c0ccda}.load-entry-head small{color:#8294a8}.load-entry-grid label>span{color:#8396aa}.load-multiply{color:#7890a7}
+.load-rule-badge{background:rgba(67,134,255,.12);color:#9bbdff;border-color:#2f5687}
+.set-head,.detail-set-head{background:#101c28;color:#91a2b4;border-color:#26394b}
+.set-row,.detail-set-row{background:#0c1722;color:#eef5fc}
+.set-row:has(.done-toggle input:checked),.detail-set-row.done{background:#0c211b}
+.set-feeling-btn{background:#0f1b27;border-color:#2b3d50;color:#b8c5d2}.set-feeling-btn.active{background:#12305b;border-color:#4f85d6;color:#d8e7ff}
+.series-done-pill span{background:#0f1b27;border-color:#2a3d50;color:#b8c5d2}.series-done-pill input:checked+span{border-color:#327d5f;background:#0f2a21;color:#70e0ad}
+.load-series-strip{border-color:#203246}.summary{background:#0b1621}.summary>div{border-color:#203246}
+.bottom-session-actions{background:rgba(7,16,26,.97);border-color:#293d50;box-shadow:0 14px 34px rgba(0,0,0,.36)}
+
+/* Saved session + history use stronger spacing and less nested framing. */
+.training-saved-row{background:#0d1824}.training-saved-meta span{background:#101d2a;border-color:#25384a;color:#95a6b8}
+.session-detail-exercise{background:#0d1824}.session-note,.detail-feelings{background:#101d2a;border-color:#25394b;color:#a6b5c5}
+.exercise-replace-current{background:#101d2a;border-color:#263a4d}.history-card,.recent-session-row{background:#0d1824}.recent-session-row:hover{background:#101d2a}
+
+/* Tabs, calendar and statuses remain visually distinct without white panels. */
+.schedule-view-toggle,.coach-view-tabs,.coach-period-switch{background:#0a141f;border-color:#203245}
+.schedule-view-toggle button,.coach-view-tabs button,.coach-period-switch button{color:#8ea0b4}
+.schedule-view-toggle button.active,.coach-view-tabs button.active,.coach-period-switch button.active{background:#142338;color:#9fc1ff;box-shadow:inset 0 0 0 1px #2d4c6d}
+.calendar-day,.program-calendar-day{background:#0d1824;border-color:#203246;color:#dfe7ef}
+.calendar-day.active,.program-calendar-day.active{background:#12325d;border-color:#4386ff;box-shadow:0 0 0 2px rgba(67,134,255,.10)}
+.calendar-day.done,.program-calendar-day.done{background:#0d241c;border-color:#275940}.calendar-day.missed{background:#27151a;border-color:#5a2f3a}
+.coach-state,.schedule-status,.session-status,.day-state{background:#14212e;color:#9eafc1}.coach-state.good,.schedule-status.done,.session-status.done{background:#0f2b21;color:#65dda8}.coach-state.pending,.schedule-status.pending{background:#2c2413;color:#ffd177}
+
+/* Coach workspace keeps information density but has clearer layers. */
+.coach-context-strip small,.mesocycle-period,.mesocycle-meta>span,.coach-day-progress small,.coach-day-volume small,.coach-day-feeling small,
+.coach-compare-panel small,.coach-compare-panel span,.exercise-analysis-card small,.exercise-analysis-card>span,
+.coach-program-updated,.coach-program-period,.program-calendar-empty-state span,.calendar-week-meta{color:#8fa1b5}
+.coach-context-strip b,.mesocycle-meta b,.coach-day-date b,.coach-day-volume b,.coach-day-feeling b,.coach-compare-panel b,.exercise-analysis-card b,.coach-day-nav b{color:#eef5fc}
+.mesocycle-completion{background:conic-gradient(#4386ff var(--completion),#132131 0);color:#eef5fc}.mesocycle-completion::after{background:#0d1824;border-color:#1d3042}.mesocycle-completion small{color:#8396aa}
+.coach-editor-head{background:#101d2a;border-color:#263a4d}.coach-editor-head p:last-child{color:#8fa2b5}.coach-series-body{background:#0d1824}
+.program-calendar-empty-state{background:#0f1b27;border-color:#2a4055}.program-calendar-empty-state b{color:#e6eef7}
+
+/* Tables, charts and modals. */
+.pr-trend-chart{background:#08131d;border-color:#203246}.pr-grid-line{stroke:rgba(158,180,204,.16)}.pr-trend-dot{fill:#0d1824}.pr-latest-label{fill:#e7f0ff;stroke:#07111b}
+.pr-delta-item{background:#0d1824}.pr-delta-item span,.pr-delta-item small{color:#899bae}
+.table-wrap{border-color:#203246;scrollbar-color:#2c4258 #08121b}.table-wrap table{background:#0c1722;color:#eef5fc}.table-wrap th{background:#101d2a;color:#8ea0b4}.table-wrap th,.table-wrap td{border-bottom-color:#1d2e40}
+.modal{background:#0c1722;color:#f4f8fc;border:1px solid #2a3f54;box-shadow:0 30px 90px rgba(0,0,0,.45)}.modal::backdrop{background:rgba(0,4,8,.76)}.modal menu{background:#0c1722;border-color:#203246}
+.toast{background:#13283b;border-color:#29455f;color:#fff}.toast.error-toast{background:#551d28}
+.busy-overlay{background:rgba(2,8,14,.74)}.busy-card{background:#0e1b28;border-color:#2d4358;color:#f4f8fc;box-shadow:0 26px 70px rgba(0,0,0,.48)}.busy-copy small{color:#8ea0b4}.busy-spinner{border-color:#263b50;border-top-color:#4386ff}.busy-progress{background:#132234}
+.pull-refresh-indicator{background:rgba(10,22,34,.97);color:#bfd0e1;border-color:#2a4259;box-shadow:0 12px 30px rgba(0,0,0,.34)}.pull-refresh-indicator.ready{border-color:#347b5f;color:#70e0ad}.pull-refresh-icon{background:#12305b;color:#9dc0ff}
+
+/* Personal-workout wizard from V22.9, now fully dark. */
+.personal-workout-modal{width:min(94vw,590px)}
+.personal-workout-title{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.personal-workout-title h3{font-size:1.45rem;margin:.12rem 0 .35rem}.personal-workout-title p:last-child{margin-bottom:0;line-height:1.45}
+.personal-workout-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#12305b;color:#a9c7ff;font-size:1.4rem;font-weight:900}
+.personal-workout-step{display:grid;gap:11px;padding:15px;border:1px solid #263b4e;border-radius:15px;background:#101d2a;margin-top:11px}.personal-workout-step.compact{padding-bottom:13px}
+.personal-step-head{display:flex;align-items:center;gap:10px}.personal-step-head>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#4386ff;color:#fff;font-size:.78rem;font-weight:900}.personal-step-head>div{display:grid;gap:2px}.personal-step-head b{font-size:.9rem}.personal-step-head small{color:#899caf;font-size:.72rem}
+.personal-date-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.date-shortcut{min-height:44px;border:1px solid #2a3f53;border-radius:11px;background:#0b1621;color:#bdc9d6;font-weight:850}.date-shortcut.active{border-color:#4386ff;background:#12305b;color:#dbe9ff;box-shadow:0 0 0 2px rgba(67,134,255,.10)}
+.personal-date-field,.personal-title-field{margin:0!important}.personal-date-field>span,.personal-title-field>span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:#899caf}
+.mesocycle-auto-note{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:11px;border:1px solid #263a4d;background:#0b1621}.mesocycle-auto-note>span{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;font-weight:900}.mesocycle-auto-note>div{display:grid;gap:2px}.mesocycle-auto-note b{font-size:.78rem}.mesocycle-auto-note small{font-size:.68rem;line-height:1.35;color:#899caf}.mesocycle-auto-note.linked{background:#0e261d;border-color:#285a43}.mesocycle-auto-note.linked>span{background:#173c2d;color:#75e0ad}.mesocycle-auto-note.neutral>span{background:#182638;color:#93a6ba}
+.personal-next-note{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border-radius:11px;background:#10243b;color:#a7c5e7;font-size:.72rem}.personal-next-note b{white-space:nowrap}.personal-next-note span{line-height:1.4}.personal-create-btn{min-width:220px}
+
+/* Personal add-exercise area: one obvious primary action, compact shortcuts. */
+.personal-add-card{padding:16px;border:1px solid #29435c;background:linear-gradient(180deg,#0e1c2a,#0b1621)}
+.personal-add-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.personal-add-head h3{margin:.05rem 0 .32rem;font-size:1.05rem}.personal-add-head p:last-child{margin:0;line-height:1.45}
+.personal-add-step{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#4386ff;color:#fff;font-weight:900}
+.personal-search-exercise{min-height:48px;margin-bottom:12px}.personal-quick-label{font-size:.67rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8295a9;margin-bottom:7px}.personal-quick-grid{display:flex;flex-wrap:wrap;gap:7px}
+.training-empty-state{text-align:center;padding:28px 18px}.empty-workout-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:14px;background:#12305b;color:#a9c7ff;font-size:1.55rem;font-weight:900}.training-empty-state p{max-width:520px;margin-left:auto;margin-right:auto;color:#91a3b6}.training-empty-state .btn{min-height:48px}
+
+/* Mobile remains dark, but the selected tab/action gets a clearer blue field. */
+@media(max-width:900px){
+  .mobile-nav{background:rgba(6,15,24,.97);border-color:#1f3347;box-shadow:0 14px 38px rgba(0,0,0,.40)}
+  .mobile-nav-item{color:#8194a9}.mobile-nav-item.active{background:linear-gradient(180deg,#245eaa,#17487f);color:#fff}.mobile-nav-item.active span,.mobile-nav-item.active small{color:#fff}
+  .sidebar-scrim{background:rgba(0,5,10,.66)}
+}
+@media(max-width:620px){
+  .card{border-radius:16px}.training-session-head{padding:14px}.modal menu{background:#0c1722}
+  .personal-workout-modal form{padding:16px}.personal-workout-title{gap:10px}.personal-workout-title h3{font-size:1.3rem}.personal-workout-step{padding:12px}.personal-create-btn{min-width:0;flex:1 1 100%!important}.personal-workout-modal menu .btn{flex:1 1 140px}
+  .personal-quick-grid{display:grid;grid-template-columns:1fr 1fr}.personal-quick-grid .chip{justify-content:flex-start;white-space:normal;text-align:left;min-height:44px}
+  .training-saved-meta span{background:#101d2a}
+}
+@media(max-width:390px){.personal-date-shortcuts{grid-template-columns:1fr}.personal-quick-grid{grid-template-columns:1fr}}
+
+
+/* =========================================================
+   V22.11 — DARK WORKFLOW / FREQUENT EXERCISES / MESOCYCLE CALENDAR
+   ========================================================= */
+.frequent-exercise-chip{display:grid!important;gap:2px;align-content:center;justify-content:flex-start;text-align:left;min-height:48px}
+.frequent-exercise-chip span{font-weight:850;line-height:1.15}
+.frequent-exercise-chip small{font-size:.6rem;color:#7890a6;font-weight:750}
+.frequent-picker-card{margin-bottom:14px}
+.frequent-picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.frequent-picker-item{min-height:58px;padding:10px 12px;border:1px solid #263a4d;border-radius:12px;background:#0e1b27;color:#dfe9f3;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.frequent-picker-item:hover{border-color:#3f6fa3;background:#112235}
+.frequent-picker-item span{display:grid;gap:3px;min-width:0}
+.frequent-picker-item b{font-size:.82rem;line-height:1.2}
+.frequent-picker-item small{font-size:.64rem;color:#7f94aa}
+.frequent-picker-item i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#153962;color:#86b7ff;font-style:normal;font-weight:900;flex:0 0 auto}
+
+.load-entry-grid.no-apply{grid-template-columns:minmax(84px,.75fr) auto minmax(100px,.9fr) auto minmax(112px,1fr)}
+.load-draft-status{display:inline-flex;align-items:center;min-height:28px;padding:4px 8px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.03em}
+.load-draft-status.saved{background:rgba(54,202,139,.10);border:1px solid rgba(54,202,139,.26);color:#63d7a0}
+.load-draft-status.dirty{background:rgba(255,176,67,.10);border:1px solid rgba(255,176,67,.28);color:#ffc16f}
+.load-row-note{line-height:1.45}
+.load-row-note b{color:#c9d7e5}
+
+.personal-workout-badge{display:inline-flex;width:max-content;margin-top:6px;padding:4px 7px;border-radius:999px;border:1px solid rgba(105,155,255,.3);background:rgba(62,116,220,.12);color:#8eb7ff;font-size:.61rem;font-weight:900;letter-spacing:.02em}
+
+.mesocycle-calendar{display:grid;gap:12px}
+.mesocycle-calendar-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);align-items:end;gap:18px;padding:14px;border:1px solid #22364a;border-radius:14px;background:linear-gradient(145deg,#0d1b28,#0a151f)}
+.mesocycle-calendar-hero h3{margin:2px 0 3px;color:#eef5fc;font-size:1.2rem}
+.mesocycle-calendar-hero small{color:#8396aa}
+.mesocycle-calendar-progress{display:grid;gap:5px;justify-items:end}
+.mesocycle-calendar-progress>b{font-size:1.3rem;color:#dfeaff}
+.mesocycle-calendar-progress>div{width:100%;height:7px;border-radius:999px;overflow:hidden;background:#142334;border:1px solid #21364b}
+.mesocycle-calendar-progress>div i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#238cff,#46d39a)}
+.mesocycle-calendar-progress small{font-size:.64rem;color:#7f93a9}
+.mesocycle-calendar-head{margin:0;padding-top:2px}
+.mesocycle-calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:0 3px}
+.mesocycle-calendar-weekdays span{text-align:center;font-size:.63rem;color:#71869b;font-weight:900}
+.mesocycle-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;touch-action:pan-y}
+.mesocycle-calendar-day{position:relative;min-width:0;min-height:52px;padding:6px;border:1px solid #1d3042;border-radius:11px;background:#0b1621;color:#b8c7d6;display:grid;place-items:center;align-content:center}
+.mesocycle-calendar-day strong{font-size:.82rem}
+.mesocycle-calendar-day.outside{opacity:.28}
+.mesocycle-calendar-day.scheduled{border-color:#594a28;background:#1b1710}
+.mesocycle-calendar-day.scheduled>i{background:#e18b2e;color:#fff}
+.mesocycle-calendar-day.completed{border-color:#275b42;background:#0c221a}
+.mesocycle-calendar-day.completed>i{background:#2dbf7f;color:#06160f}
+.mesocycle-calendar-day.open{border-color:#5b8534;background:#14210e}
+.mesocycle-calendar-day.today{border-color:#3b82f6;background:#102b4d;box-shadow:0 0 0 2px rgba(59,130,246,.12)}
+.mesocycle-calendar-day.active{outline:2px solid #77a8ff;outline-offset:1px}
+.mesocycle-calendar-day>i{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:.55rem;font-style:normal;font-weight:950;background:#354a5f;color:#fff}
+.mesocycle-calendar-day>em{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:5px;background:#202d41;border:1px solid #5578a6;color:#9fc3ff;font-size:.52rem;font-style:normal;font-weight:950}
+.mesocycle-calendar-day.personal{box-shadow:inset 0 0 0 1px rgba(111,153,219,.18)}
+.mesocycle-calendar-legend{display:flex;gap:12px;flex-wrap:wrap;padding-top:2px;color:#8093a8;font-size:.64rem}
+.mesocycle-calendar-legend span{display:inline-flex;align-items:center;gap:5px}
+.mesocycle-calendar-legend i{display:inline-grid;place-items:center;width:11px;height:11px;border-radius:50%;font-style:normal;font-size:.48rem;font-weight:900}
+.mesocycle-calendar-legend i.done{background:#2dbf7f}
+.mesocycle-calendar-legend i.today{background:#3b82f6}
+.mesocycle-calendar-legend i.planned{background:#e18b2e}
+.mesocycle-calendar-legend i.personal{width:15px;height:15px;border-radius:5px;background:#202d41;border:1px solid #5578a6;color:#9fc3ff}
+
+@media(max-width:620px){
+  .frequent-picker-grid{grid-template-columns:1fr}
+  .mesocycle-calendar-hero{grid-template-columns:1fr;gap:11px}
+  .mesocycle-calendar-progress{justify-items:start}
+  .mesocycle-calendar-day{min-height:44px;padding:4px;border-radius:9px}
+  .mesocycle-calendar-day strong{font-size:.76rem}
+  .mesocycle-calendar-day>i,.mesocycle-calendar-day>em{width:14px;height:14px;font-size:.48rem}
+  .mesocycle-calendar-grid{gap:4px}
+  .mesocycle-calendar-head{align-items:center}
+  .mesocycle-calendar-head .calendar-arrows{flex-wrap:nowrap}
+  .load-entry-grid.no-apply{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+  .load-draft-status{min-height:26px}
+}
+@media(max-width:380px){
+  .mesocycle-calendar-day{min-height:40px}
+  .mesocycle-calendar-grid{gap:3px}
+  .mesocycle-calendar-day>i,.mesocycle-calendar-day>em{width:13px;height:13px}
+}
+
+/* =========================================================
+   V22.12 — DARK MOBILE READABILITY + SEARCH-BASED REPLACE
+   Fixes iPhone hero/action overlap, saved-session wrapping,
+   bottom-nav clearance, and replaces exercise dropdown with search.
+   ========================================================= */
+.replace-exercise-search-label{display:grid;gap:7px;margin:12px 0 10px}
+.replace-exercise-search-label>span{font-size:.72rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#8fa2b6}
+#replaceExerciseSearch{min-height:50px;font-size:1rem;padding-left:14px;padding-right:14px}
+.replace-exercise-results{display:grid;gap:7px;max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px;scrollbar-color:#2c4258 #08121b}
+.replace-exercise-result{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #263a4d;border-radius:12px;background:#0e1b27;color:#e6eef7;text-align:left}
+.replace-exercise-result:hover,.replace-exercise-result:focus-visible{border-color:#4a78b2;background:#11243a;outline:none}
+.replace-exercise-result.selected{border-color:#4386ff;background:#12305b;box-shadow:0 0 0 2px rgba(67,134,255,.12)}
+.replace-exercise-result>span{display:grid;gap:3px;min-width:0}
+.replace-exercise-result b{font-size:.86rem;line-height:1.2;overflow-wrap:anywhere}
+.replace-exercise-result small{font-size:.64rem;color:#8297ad}
+.replace-exercise-result i{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#172a3d;color:#9fc1ff;font-style:normal;font-weight:900}
+.replace-exercise-result.selected i{background:#4386ff;color:#fff}
+.replace-exercise-empty{padding:18px 12px;text-align:center;border:1px dashed #2a4055;border-radius:12px;color:#8fa2b6;background:#0a151f}
+
+/* Prevent long names, actions and metrics from widening mobile cards. */
+.hero.athlete-hero,.athlete-hero-copy,.athlete-hero-actions,.session-detail-exercise,.session-detail-exercise-head,.wide-card,.section-head{min-width:0}
+.athlete-hero h2,.session-detail-exercise h3,.section-head h2{overflow-wrap:anywhere;word-break:normal}
+.today-workout-link{max-width:100%;white-space:normal;text-align:left;line-height:1.3}
+.hero-completed{max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+.session-detail-actions,.saved-session-actions-primary,.saved-session-actions-secondary{max-width:100%}
+
+@media(max-width:620px){
+  /* Keep fixed bottom navigation from covering the last cards/actions. */
+  #content{padding-bottom:132px}
+
+  /* Athlete home: image above, copy + status + actions in normal document flow. */
+  .hero.athlete-hero{
+    min-height:0;
+    display:grid;
+    grid-template-columns:1fr;
+    align-items:stretch;
+    gap:12px;
+    padding:218px 18px 18px;
+    background-position:64% top;
+    overflow:hidden;
+  }
+  .hero.athlete-hero:after{
+    inset:0;
+    background:linear-gradient(180deg,rgba(5,18,31,.06) 0%,rgba(5,18,31,.40) 34%,rgba(5,18,31,.94) 58%,rgba(5,18,31,.99) 100%);
+    pointer-events:none;
+  }
+  .athlete-hero-copy{
+    position:relative;
+    z-index:2;
+    align-self:auto;
+    padding:0;
+    margin:0;
+  }
+  .athlete-hero .today-label{margin:.45rem 0 .28rem;font-size:.76rem;line-height:1.25;letter-spacing:.11em}
+  .athlete-hero h2{font-size:2rem;line-height:1.02;margin:0 0 .55rem}
+  .today-workout-link{display:block;margin-top:4px;padding:4px 0;color:#83b5ff;font-size:.86rem}
+  .today-workout-text{margin-top:8px;padding:11px;border-radius:12px}
+  .hero-action{
+    position:relative;
+    z-index:2;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    width:100%;
+    align-self:auto;
+    margin:0;
+  }
+  .athlete-hero-actions{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+  .athlete-hero-actions .hero-completed{order:0;display:flex;min-height:42px;padding:.6rem .75rem}
+  .athlete-hero-actions .btn{order:1;width:100%;min-height:50px;font-size:.92rem}
+
+  /* Saved/detail screens: clear vertical hierarchy, no clipped action rows. */
+  .section-head{display:grid;grid-template-columns:1fr;gap:10px}
+  .section-head>.btn{width:100%;min-height:46px}
+  .wide-card{padding:13px;overflow:hidden}
+  .session-detail-exercises{display:grid;gap:12px}
+  .session-detail-exercise{padding:12px;border-radius:14px;overflow:hidden}
+  .session-detail-exercise-head{display:grid;grid-template-columns:1fr;gap:9px}
+  .session-detail-exercise-head .btn{width:100%;min-height:44px}
+  .detail-set-head,.detail-set-row{width:100%;min-width:0}
+  .detail-set-row input{min-width:0;width:100%}
+  .session-detail-actions{margin-top:14px;padding-top:12px;border-top:1px solid #203246}
+  .saved-session-actions-primary .btn{min-height:50px}
+  .saved-session-actions-secondary{grid-template-columns:1fr 1fr;gap:8px}
+  .saved-session-actions-secondary .btn{min-height:48px;padding:.7rem .45rem;font-size:.8rem}
+
+  /* Search modal fits iPhone viewport and never falls back to a select menu. */
+  #replaceExerciseDialog{width:calc(100vw - 24px);max-width:520px;max-height:calc(100% - 24px);padding:0}
+  #replaceExerciseDialog form{padding:16px;max-height:calc(100dvh - 40px);overflow-y:auto}
+  .replace-exercise-results{max-height:280px}
+  #replaceExerciseDialog menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #replaceExerciseDialog menu .btn{width:100%;min-width:0}
+
+  /* KPI copy stays inside cards and remains readable. */
+  .athlete-stat-kpis .card,.kpis .card{overflow:hidden}
+  .athlete-stat-kpis .card strong,.kpis .card strong{overflow-wrap:anywhere;font-size:1.28rem}
+}
+
+@media(max-width:390px){
+  .hero.athlete-hero{padding:196px 15px 15px}
+  .athlete-hero h2{font-size:1.82rem}
+  .saved-session-actions-secondary{grid-template-columns:1fr}
+  #replaceExerciseDialog menu{grid-template-columns:1fr}
+}
+
+/* ================================================================
+   V22.13 — HOME ORDER + REPORT FOOTER + MOBILE HISTORY FIX
+   ================================================================ */
+.home-new-workout,.home-calendar-card,.home-recent-sessions{margin-bottom:16px}
+.home-new-workout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:18px;padding:20px;background:linear-gradient(135deg,#0d1a27 0%,#101f2e 100%);border-color:#243b50}
+.home-new-workout-copy h2{margin:.25rem 0 .45rem;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.025em}
+.home-new-workout-actions{display:grid;gap:9px}.home-new-workout-actions .btn{width:100%}
+.home-calendar-card{overflow:hidden}.home-calendar-card>.card-head{margin-bottom:10px}
+.home-calendar-card .mesocycle-calendar{margin:0;border:0;background:transparent;padding:0;box-shadow:none}
+.home-recent-sessions .card-head{align-items:center}.home-recent-sessions .row:last-child{border-bottom:0}
+.report-head{margin-bottom:12px}.report-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.report-link-card{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;color:var(--text);cursor:pointer}
+.report-link-card>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#12305b;color:#9fc1ff;font-size:1.2rem}.report-link-card div{display:grid;gap:3px;min-width:0}.report-link-card small{color:var(--muted)}.report-link-card>strong{font-size:1.35rem;color:#6f8aa5}
+.history-card{display:block!important;padding:16px!important;margin-bottom:12px!important;overflow:hidden}
+.history-card-title{min-width:0}.history-card-title h3{margin:.25rem 0 .55rem;font-size:1.25rem;overflow-wrap:anywhere}
+.history-meta-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;margin:14px 0 12px;color:inherit!important;font-size:inherit!important}
+.history-meta-grid>span{display:grid;gap:4px;min-width:0;padding:10px;border:1px solid #203448;border-radius:12px;background:#101d2a}
+.history-meta-grid small{font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:#73879b}.history-meta-grid b{font-size:.88rem;color:#eef5fb;overflow-wrap:anywhere}
+.history-meta-grid .history-feeling b{font-size:.78rem;line-height:1.25}
+.history-actions-mobile{display:grid!important;gap:9px;width:100%;margin-top:12px}
+.history-open-btn{width:100%;min-height:46px}
+.history-secondary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.history-secondary-actions .btn{width:100%;min-width:0!important;min-height:44px}
+.history-secondary-actions:has(.btn:only-child){grid-template-columns:1fr}
+.session-note{margin-top:10px;padding:11px 12px;border-radius:11px;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .home-new-workout{grid-template-columns:1fr;padding:16px}.home-new-workout-actions{grid-template-columns:1fr}
+  .home-calendar-card,.home-recent-sessions{padding:14px}
+  .report-links{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  #content{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .home-new-workout,.home-calendar-card,.home-recent-sessions{margin-bottom:12px}
+  .home-new-workout-copy h2{font-size:1.75rem}
+  .home-calendar-card .mesocycle-calendar-hero{grid-template-columns:1fr;gap:10px}
+  .home-recent-sessions .card-head{align-items:flex-start}.home-recent-sessions .card-head .link{min-height:44px;display:flex;align-items:center}
+  .history-meta-grid{grid-template-columns:1fr 1fr!important}
+  .history-actions{width:100%}.history-actions-mobile .btn{min-width:0!important}
+  .history-toolbar{gap:12px}.history-toolbar label{display:grid;gap:6px}
+  .report-link-card{padding:13px}
+}
+@media(max-width:360px){.history-secondary-actions{grid-template-columns:1fr}.history-meta-grid{grid-template-columns:1fr 1fr!important}}
+
+
+/* =========================================================
+   V22.14 — HISTORY READ-ONLY DETAIL FIRST
+   ========================================================= */
+.history-open-btn{font-weight:900}
+.session-detail-summary-head{margin-bottom:12px}
+.session-detail-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.session-detail-summary-grid>span{display:grid;gap:4px;padding:11px 12px;border:1px solid #203246;border-radius:12px;background:#0d1824;min-width:0}
+.session-detail-summary-grid small{color:#7f91a5;font-size:.67rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800}
+.session-detail-summary-grid b{font-size:1rem;overflow-wrap:anywhere}
+.session-detail-readonly-notes{margin-top:14px;padding:13px 14px;border:1px solid #203246;border-radius:13px;background:#0d1824}
+.session-detail-readonly-notes small{display:block;margin-bottom:5px;color:#7f91a5;font-size:.67rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800}
+.session-detail-readonly-notes p{margin:0;white-space:pre-wrap;color:#dce7f2}
+#sessionDetailDialog .session-detail-exercise-head .btn{display:none!important}
+#sessionDetailDialog .session-detail-exercise{overflow:hidden}
+#sessionDetailDialog .session-detail-actions.viewing{margin-top:14px}
+@media(max-width:620px){
+  .session-detail-summary-grid{grid-template-columns:1fr 1fr}
+  .session-detail-summary-grid>span:last-child{grid-column:1/-1}
+  #sessionDetailDialog.modal.wide{width:min(96vw,760px);max-height:90vh}
+  #sessionDetailDialog .session-detail-exercise{padding:11px}
+  #sessionDetailDialog .detail-set-head,#sessionDetailDialog .detail-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:7px;padding:9px 8px}
+  #sessionDetailDialog .detail-set-row>*:nth-child(4),#sessionDetailDialog .detail-set-row>*:nth-child(5){grid-column:auto}
+  #sessionDetailDialog .detail-set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 38px 44px}
+  #sessionDetailDialog .detail-set-head{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 38px 44px}
+  #sessionDetailDialog .detail-set-head>*{display:block!important;font-size:.58rem}
+  #sessionDetailDialog .detail-set-row>*{grid-column:auto!important;min-width:0}
+}
+
+/* V22.15 — PERFORMANCE: cached navigation, route-level lazy loading, no global read-only loading overlay */
+.soft-loading-card{min-height:180px;display:grid;place-items:center;text-align:center}
+
+/* V22.27 — REPORT SENSAZIONI: periodi reali, confronto precedente e grafici */
+:root{--feel-bad:#ff7184;--feel-normal:#f1b85b;--feel-great:#4dd99b;--feel-top:#4f86ff}
+.feelings-report-head{margin-bottom:12px}.feeling-period-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.feeling-period-tabs::-webkit-scrollbar{display:none}.feeling-period-tabs button{min-height:42px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:.62rem .9rem;background:#0d1824;color:#94a6ba;font-weight:850}.feeling-period-tabs button.active{background:linear-gradient(180deg,#2a72d6,#1d5aaa);border-color:#4f8df4;color:#fff;box-shadow:0 6px 16px rgba(23,105,255,.2)}
+.feeling-period-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;margin:6px 0 14px;padding:13px 15px;background:#0b1622}.feeling-period-nav>div{min-width:0;display:grid;gap:2px}.feeling-period-nav small{color:#6f8196;font-size:.62rem;font-weight:900;letter-spacing:.11em}.feeling-period-nav strong{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feeling-period-nav span{color:#8092a6;font-size:.7rem}.feeling-period-nav .btn{min-width:64px}
+.feeling-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}.feeling-kpi{display:grid;gap:5px;min-height:116px}.feeling-kpi>small{font-size:.7rem}.feeling-kpi>strong{font-size:1.55rem;line-height:1.08;letter-spacing:-.02em}.feeling-delta{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:.23rem .44rem;border-radius:999px;font-size:.65rem;font-weight:850}.feeling-delta.up{background:rgba(77,217,155,.1);color:#58dfa3}.feeling-delta.down{background:rgba(255,113,132,.1);color:#ff7a8c}.feeling-delta.neutral{background:#111f2e;color:#8295aa}
+.feelings-chart-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:14px;margin-bottom:14px}.feeling-chart-card{min-width:0;overflow:hidden}.feeling-line-card{grid-row:span 2}.feeling-line-chart{position:relative;min-height:280px;margin-top:8px}.feeling-line-chart svg{display:block;width:100%;height:auto;min-height:250px;overflow:visible}.feeling-grid-line{stroke:rgba(148,166,186,.15);stroke-width:1;stroke-dasharray:5 7}.feeling-axis-label{fill:#71849a;font-size:11px;font-weight:750}.feeling-line{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.feeling-line.current{stroke:#4f86ff;filter:drop-shadow(0 4px 7px rgba(58,124,255,.25))}.feeling-line.previous{stroke:#65788c;stroke-width:3;stroke-dasharray:8 8}.feeling-dot{vector-effect:non-scaling-stroke}.feeling-dot.current{fill:#0b1622;stroke:#69a0ff;stroke-width:3}.feeling-dot.previous{fill:#0b1622;stroke:#71859a;stroke-width:2}.feeling-chart-legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;margin-top:5px;color:#8092a6;font-size:.68rem}.feeling-chart-legend span{display:flex;align-items:center;gap:6px}.feeling-chart-legend i{display:inline-block;width:18px;height:3px;border-radius:999px}.feeling-chart-legend i.current{background:#4f86ff}.feeling-chart-legend i.previous{background:#65788c}.feeling-chart-empty{display:grid;place-items:center;min-height:230px;text-align:center}
+.feeling-donut-layout{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:18px;padding:14px 2px 4px}.feeling-donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative}.feeling-donut:after{content:"";position:absolute;inset:20px;border-radius:50%;background:#0b1622;border:1px solid #1c2c3d}.feeling-donut>div{position:relative;z-index:2;display:grid;place-items:center}.feeling-donut strong{font-size:1.6rem}.feeling-donut small{font-size:.68rem}.feeling-donut-legend{display:grid;gap:8px}.feeling-donut-legend>div{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:7px;min-width:0}.feeling-donut-legend>div>i{width:9px;height:9px;border-radius:50%}.feeling-donut-legend span{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feeling-donut-legend b{font-size:.78rem}.feeling-donut-legend small{font-size:.65rem}.feeling-donut-legend i.bad,.feeling-category-track i.bad{background:var(--feel-bad)}.feeling-donut-legend i.normal,.feeling-category-track i.normal{background:var(--feel-normal)}.feeling-donut-legend i.great,.feeling-category-track i.great{background:var(--feel-great)}.feeling-donut-legend i.top,.feeling-category-track i.top{background:var(--feel-top)}
+.feeling-category-bars{display:grid;gap:13px;padding-top:10px}.feeling-category-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px 10px;align-items:center}.feeling-category-row>div:first-child{display:flex;justify-content:space-between;gap:8px;min-width:0}.feeling-category-row>div:first-child span{font-size:.76rem;font-weight:750}.feeling-category-row>div:first-child b{font-size:.78rem}.feeling-category-track{grid-column:1;height:9px;border-radius:999px;overflow:hidden;background:#142230}.feeling-category-track i{display:block;height:100%;border-radius:999px;min-width:2px}.feeling-category-row>small{grid-column:2;grid-row:2;color:#778a9f;text-align:right;font-size:.66rem}
+.feeling-compare-card{grid-column:2}.feeling-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:9px}.feeling-compare-grid>div{display:grid;gap:4px;min-width:0;padding:11px;border:1px solid var(--line);background:#0a141f;border-radius:12px}.feeling-compare-grid small{font-size:.64rem}.feeling-compare-grid b{font-size:1rem}.feeling-compare-grid span:not(.feeling-delta){font-size:.65rem;color:#788b9f}.feeling-comparison-note{margin:10px 0 0;color:#72869a;font-size:.67rem;line-height:1.4}
+.feeling-sessions-card{margin-top:0}.feeling-session-list{display:grid;gap:7px;margin-top:7px}.feeling-session-row{width:100%;min-width:0;display:grid;grid-template-columns:minmax(170px,1.2fr) 74px 62px minmax(210px,1fr) 20px;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#0a151f;color:var(--text);text-align:left}.feeling-session-row:hover{border-color:#34587b;background:#0d1a27}.feeling-session-row>div{min-width:0;display:grid;gap:2px}.feeling-session-row>div b{font-size:.76rem}.feeling-session-row>div small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.67rem}.feeling-session-score{font-weight:900;font-size:.78rem}.feeling-session-coverage{color:#8ba0b5;font-size:.7rem;text-align:center}.feeling-session-mix{color:#8396aa;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feeling-session-row>strong{color:#67809a;font-size:1.1rem;text-align:right}.feeling-loading-card{display:flex;align-items:center;gap:12px;min-height:84px}.feeling-loading-card>div:last-child{display:grid;gap:3px}.feeling-loading-card small{display:block}.inline-loader{width:30px;height:30px;border-radius:50%;border:4px solid #1a2b3d;border-top-color:#4f86ff;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:980px){.feelings-chart-grid{grid-template-columns:1fr 1fr}.feeling-line-card{grid-column:1/-1;grid-row:auto}.feeling-compare-card{grid-column:auto}.feeling-session-row{grid-template-columns:minmax(150px,1fr) 70px 54px 20px}.feeling-session-mix{grid-column:1/-2;grid-row:2}.feeling-session-row>strong{grid-column:4;grid-row:1/3}}
+@media(max-width:700px){.feeling-kpis{grid-template-columns:1fr 1fr;gap:9px}.feelings-chart-grid{grid-template-columns:1fr}.feeling-line-card,.feeling-compare-card{grid-column:auto}.feeling-period-nav{grid-template-columns:auto minmax(0,1fr) auto}.feeling-period-nav #feelingToday{display:none}.feeling-donut-layout{grid-template-columns:120px minmax(0,1fr);gap:12px}.feeling-donut{width:120px;height:120px}.feeling-donut:after{inset:16px}.feeling-line-chart{min-height:230px}.feeling-line-chart svg{min-height:205px}.feeling-session-row{grid-template-columns:minmax(0,1fr) 64px 20px;gap:8px}.feeling-session-coverage{grid-column:2;grid-row:2;text-align:right}.feeling-session-mix{grid-column:1/-1;grid-row:3}.feeling-session-row>strong{grid-column:3;grid-row:1/3}.feeling-compare-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.feeling-period-tabs button{padding:.58rem .72rem;font-size:.72rem}.feeling-period-nav{padding:10px;gap:7px}.feeling-period-nav strong{font-size:.88rem}.feeling-period-nav span{font-size:.62rem}.feeling-kpi{min-height:102px;padding:12px}.feeling-kpi>strong{font-size:1.28rem}.feeling-delta{font-size:.59rem}.feeling-donut-layout{grid-template-columns:1fr;justify-items:center}.feeling-donut-legend{width:100%}.feeling-compare-grid{grid-template-columns:1fr 1fr;gap:7px}.feeling-session-row{padding:10px}.feeling-session-row>div b{font-size:.72rem}.feeling-session-score{font-size:.72rem}}
+
+/* Unified Report: preserve dark components and contain narrow-screen tables. */
+.unified-report-section { min-width: 0; margin-top: 28px; }
+.unified-report-section > .section-head { padding-top: 20px; border-top: 1px solid var(--border, #263548); }
+.unified-report-section .table-wrap { max-width: 100%; overflow-x: auto; }
+@media (max-width: 600px) {
+  .unified-report-section > .section-head { flex-wrap: wrap; gap: 12px; }
+  .unified-report-section .pr-series-filter { min-width: 0; max-width: 100%; }
+}
+
+/* V22.27 — floating dock with a single sliding selection capsule. */
+@media(max-width:900px) {
+  #content { padding-bottom:calc(106px + env(safe-area-inset-bottom)); }
+  .mobile-nav {
+    --nav-count:5; --active-nav-index:0;
+    left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right));
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:auto; max-width:520px; margin-inline:auto;
+    min-height:72px; padding:8px; gap:0; border-radius:999px;
+    grid-auto-columns:minmax(0,1fr); isolation:isolate;
+    background:rgba(20,32,46,.82); border:1px solid rgba(205,224,245,.22);
+    -webkit-backdrop-filter:blur(24px) saturate(1.35); backdrop-filter:blur(24px) saturate(1.35);
+    box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .mobile-nav::before {
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    left:8px; top:8px; bottom:8px; width:calc((100% - 16px) / var(--nav-count));
+    border-radius:999px; opacity:0;
+    background:linear-gradient(160deg,rgba(99,148,207,.37),rgba(54,90,132,.48));
+    box-shadow:inset 0 1px 0 rgba(230,243,255,.16),0 2px 8px rgba(0,0,0,.12);
+    transform:translateX(calc(var(--active-nav-index) * 100%));
+    transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .2s;
+  }
+  .mobile-nav.has-active::before { opacity:1; }
+  .mobile-nav-item { width:auto; min-height:56px; padding:6px 1px; gap:4px; border:0; border-radius:999px; color:#9baec2; background:transparent; transition:color .2s,transform .18s; -webkit-tap-highlight-color:transparent; }
+  .mobile-nav-item span { display:grid; place-items:center; line-height:1; transition:transform .32s cubic-bezier(.22,1,.36,1); }
+  .mobile-nav-item svg { display:block; width:25px; height:25px; }
+  .mobile-nav-item small { display:block; font-size:clamp(.50rem,2.3vw,.66rem); font-weight:550; line-height:1.1; white-space:nowrap; }
+  .mobile-nav-item.active { background:transparent; color:#fff; }
+  .mobile-nav-item.active span,.mobile-nav-item.active small { color:inherit; }
+  .mobile-nav-item.active span { transform:translateY(-1px) scale(1.08); }
+  .mobile-nav-item:active { transform:scale(.92); }
+  .mobile-nav-item:focus-visible { outline:2px solid #88b8f4; outline-offset:-3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mobile-nav::before,.mobile-nav-item,.mobile-nav-item span { transition:none; }
+  .mobile-nav-item:active,.mobile-nav-item.active span { transform:none; }
+}
+
+/* Per-series loads */
+.load-series-item{flex-wrap:wrap}.series-weight{display:grid;gap:3px;width:90px;flex:0 0 90px}.series-weight span{font-size:.7rem;color:#9fb0c1}.series-weight input{width:100%;min-width:0;min-height:44px;text-align:center}.load-series-item .set-feedback-cell.enabled{flex-wrap:wrap}.load-entry-row [data-copy-set-weight]{margin-top:10px;white-space:normal}
+@media(max-width:620px){.load-series-item{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px}.series-weight{width:100%;max-width:140px;justify-self:end}.load-series-item .set-feedback-cell.enabled{grid-column:1/-1;justify-content:flex-end}.load-series-item .set-feedback-cell.collapsed{display:none}}
+
+/* Report icon opens the series feedback controls. */
+.series-done-pill span{gap:4px;min-height:44px}
+.series-done-pill svg{display:block;width:22px;height:22px;flex-shrink:0}
+.series-feedback-check{font-style:normal;font-size:.7rem}
+
+/* Exercise management and compact panels */
+[data-exercise-panel][hidden]{display:none!important}
+[data-training-exercise]{scroll-margin-top:84px}
+.exercise-management-actions,.exercise .card-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.exercise-collapse{white-space:nowrap}
+@media(max-width:620px){.exercise>.card-head,.session-detail-exercise-head{flex-wrap:wrap;align-items:flex-start}.exercise .card-head-actions,.exercise-management-actions{width:100%;justify-content:flex-start}.exercise-management-actions .btn,.exercise .card-head-actions .btn{min-height:44px;white-space:normal}}
